@@ -1003,7 +1003,6 @@ footer .fsoc{order:3;flex:1 1 100%;justify-content:center;padding-top:4px}
         <div class="bd">
           <div class="tlogo"><img src="assets/logos/ls-logo-ink.png" alt="Zandú Live Sessions"></div>
           <div class="more"><div class="mi"><p><span class="en">Artists invited and filmed in different spaces, without an audience. Your instruments and gear on screen, in cinematic quality.</span><span class="es">Artistas invitados y grabados en distintos espacios, sin público. Tus instrumentos y equipos en pantalla, con calidad de cine.</span></p>
-          <div class="for"><span class="en">Instruments · Audio · Video gear</span><span class="es">Instrumentos · Audio · Equipo de video</span></div>
           <a class="go" href="#sessions"><span class="en">See the sessions</span><span class="es">Ver las sessions</span> →</a></div></div>
         </div>
       </div></article>
@@ -1013,7 +1012,6 @@ footer .fsoc{order:3;flex:1 1 100%;justify-content:center;padding-top:4px}
         <div class="bd">
           <div class="tlogo"><img src="assets/logos/cabana-title-ink.png" alt="La Cabaña"></div>
           <div class="more"><div class="mi"><p><span class="en">A concert with an audience that takes an active part. Warm, close rooms where the public is part of the show.</span><span class="es">Un concierto con público que participa activamente. Espacios cálidos y cercanos donde la gente es parte del show.</span></p>
-          <div class="for"><span class="en">Venues · Hospitality · Experiences</span><span class="es">Venues · Hospitalidad · Experiencias</span></div>
           <a class="go" href="#cabana"><span class="en">See the concert</span><span class="es">Ver el concierto</span> →</a></div></div>
         </div>
       </div></article>
@@ -1345,7 +1343,7 @@ footer .fsoc{order:3;flex:1 1 100%;justify-content:center;padding-top:4px}
     <img src="assets/logos/zandu-white.png" alt="Zandú">
     <span>© 2026 Mun Records LLC · Miami, FL</span>
     <span class="fsoc" id="footSoc"></span>
-    <a href="https://spozz.club/artist/zanduofficial/" target="_blank" rel="noopener"><img src="assets/logos/spozz-white.png" alt="SPOZZ" style="height:18px"></a>
+    <img src="assets/logos/mun-records-white.png" alt="Mun Records" style="height:30px">
   </div>
 </footer>
 <div class="ring" id="ring"></div>
@@ -1666,7 +1664,7 @@ footer .fsoc{order:3;flex:1 1 100%;justify-content:center;padding-top:4px}
   var linkDefs = [['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube'],['spotify','Spotify'],['facebook','Facebook'],['spozz','SPOZZ'],['beacons','Beacons']];
   var linkHtml = linkDefs.filter(function(d){return L[d[0]];}).map(function(d){ return '<a href="'+esc(L[d[0]])+'" target="_blank" rel="noopener">'+d[1]+' ↗</a>'; }).join('');
   $('#footSoc').innerHTML = linkHtml;
-  $('#cxSoc').innerHTML = linkDefs.filter(function(d){return L[d[0]];}).map(function(d){
+  $('#cxSoc').innerHTML = linkDefs.filter(function(d){return L[d[0]] && d[0]!=='beacons';}).map(function(d){
     var g = d[0]==='spozz' ? '<img src="assets/logos/spozz-icon-white.png" alt="">' : d[0]==='beacons' ? STK : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[d[0]]+'"/></svg>';
     return '<a href="'+esc(L[d[0]])+'" target="_blank" rel="noopener">'+g+d[1]+'</a>'; }).join('');
   (function(){ var a=C.address, el=$('#addrTxt'); if(!a||!a.length){ $('#cxAddr').style.display='none'; return; } el.innerHTML='<b>'+esc(a[0])+'</b><br>'+a.slice(1).map(esc).join('<br>'); })();
