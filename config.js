@@ -55,8 +55,7 @@ window.ZANDU_CONFIG = {
     youtube: 'https://www.youtube.com/@zanduofficial',
     spotify: 'https://open.spotify.com/artist/1xzMxvoJMstSvMLv14NuI8',
     facebook: 'https://www.facebook.com/people/ZAND%C3%9A/100050691240190',
-    spozz: 'https://spozz.club/artist/zanduofficial/',
-    beacons: 'https://beacons.ai/zandu'
+    spozz: 'https://spozz.club/artist/zanduofficial/'
   },
   spotifyArtistId: '1xzMxvoJMstSvMLv14NuI8',
 
