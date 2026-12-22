@@ -29,6 +29,15 @@ window.ZANDU_CONFIG = {
        { src: 'assets/video/cabana-1.mp4', poster: 'assets/img/events/x.webp', title: '...' }   (file uploaded with the site) */
   cabana: { clips: [] },
 
+  /* Videos inside the 3 home tickets (muted, looping; tap = sound on/off).
+     Value = YouTube video ID, or { id: '...', start: 0, end: 0 } to loop only a part (seconds).
+     Empty ('') = that ticket keeps its photo. */
+  homeVideos: {
+    ambassador: 'rVTroeNTAfY',   /* Zandu x Portland Leather */
+    sessions: 'IWHwTtoilXg',     /* Zandu Live Sessions: Aunque Duela */
+    cabana: ''                   /* La Cabaña clip, coming soon */
+  },
+
   /* "Who is Zandú" video (EPK video) */
   epkVideoId: 'cArtfLRaY_g',
 
@@ -81,3 +90,6 @@ window.ZANDU_CONFIG = {
     { name: 'Isabel Lunar', ig: 'isabellunar_', role: { en: 'Production assistant', es: 'Asistente de producción' }, photo: 'assets/img/team/isabel-lunar.webp', line: { en: '', es: '' } }
   ]
 };
+
+/* loads the home videos script */
+(function(){var s=document.createElement('script');s.src='homevideo.js?v=1';s.async=true;document.head.appendChild(s);})();
