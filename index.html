@@ -984,6 +984,34 @@ html.tabbed{scroll-behavior:auto}
 .moments.hlg .mi .yt .pl{position:absolute;left:50%;top:calc(50% - 16px);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,26,16,.78);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .moments.hlg .mi .yt .pl::after{content:"";position:absolute;left:18px;top:13px;border-left:15px solid #fbf8ee;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .moments.hlg .mi .yt small{display:block;font:600 10.5px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--leaf);margin-top:7px}
+/* v41 uniform photo cards */
+.paths-grid{align-items:stretch}
+.ticket{transform:none!important;filter:none!important;--r:0deg;color:var(--cream);transition:transform .35s cubic-bezier(.3,.8,.3,1),box-shadow .35s}
+.ticket:hover,.ticket:focus,.ticket.open{transform:translateY(-8px)!important;z-index:3}
+.ticket .ti{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#10140d;-webkit-mask:none;mask:none;box-shadow:0 2px 3px rgba(0,0,0,.3),0 24px 40px -12px rgba(0,0,0,.5);transition:box-shadow .35s}
+.ticket:hover .ti,.ticket:focus .ti,.ticket.open .ti{box-shadow:0 2px 3px rgba(0,0,0,.3),0 34px 54px -14px rgba(0,0,0,.6)}
+.ticket .ph{position:absolute;inset:0;margin:0;aspect-ratio:auto;box-shadow:none}
+.ticket .ph img{width:100%;height:100%;object-fit:cover}
+.ticket .ti::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,14,8,.38) 0,rgba(10,14,8,0) 26%,rgba(10,14,8,0) 46%,rgba(10,14,8,.9) 100%);transition:opacity .4s}
+.ticket .ti::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(10,14,8,.55);opacity:0;transition:opacity .45s}
+.ticket:hover .ti::before,.ticket:focus .ti::before,.ticket.open .ti::before{opacity:1}
+.ticket .stub{position:absolute;top:0;left:0;right:0;z-index:2;height:auto;border:0;padding:18px 24px;justify-content:flex-start;color:var(--cream)}
+.ticket .stub>span{display:none}
+.ticket .stub b{color:var(--cream);font-size:24px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ticket .bd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 26px 28px;gap:0;flex:none}
+.ticket:hover .bd,.ticket:focus .bd,.ticket.open .bd{gap:14px}
+.ticket .tlogo{min-height:54px;align-items:flex-end}
+.ticket .tlogo .tsub{color:var(--cream);opacity:.92}
+.ticket p{color:rgba(241,236,220,.94);font-size:15.5px}
+.ticket .go{color:var(--cream);border-bottom:1px solid rgba(241,236,220,.5);padding-bottom:3px;align-self:flex-start}
+@media (max-width:720px){
+ .ticket .ti{aspect-ratio:auto;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
+ .ticket .bd{position:relative;padding:0 22px 26px;gap:14px;margin-top:auto}
+ .ticket .ti::after{background:linear-gradient(180deg,rgba(10,14,8,.3) 0,rgba(10,14,8,0) 22%,rgba(10,14,8,.5) 40%,rgba(10,14,8,.94) 100%)}
+ .ticket:hover,.ticket:focus,.ticket.open{transform:none!important}
+}
+@media (hover:none){.ticket .ti::before{opacity:.18}}
+@media (max-width:720px){.ticket .ti::before{opacity:.18}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1042,29 +1070,29 @@ html.tabbed{scroll-behavior:auto}
       <p class="note"><span class="en">pick the one that fits your brand</span><span class="es">elige la que encaja con tu marca</span></p>
     </div>
     <div class="paths-grid">
-      <article class="ticket rise" tabindex="0" style="--r:-1.6deg"><div class="ti">
+      <article class="ticket rise" tabindex="0"><div class="ti">
         <div class="stub"><span><span class="en">Admit one</span><span class="es">Entrada</span></span><b>Nº 01</b></div>
         <div class="ph"><img src="assets/img/portraits/crouch.webp" alt="Zandú portrait" style="object-position:50% 22%"></div>
         <div class="bd">
-          <div class="tlogo"><img src="assets/logos/zandu-ink.png" alt="Zandú"><span class="tsub"><span class="en">ambassador</span><span class="es">embajador</span></span></div>
+          <div class="tlogo"><img src="assets/logos/zandu-cream.png" alt="Zandú"><span class="tsub"><span class="en">ambassador</span><span class="es">embajador</span></span></div>
           <div class="more"><div class="mi"><p><span class="en">A face and a voice for products that fit his everyday life, in his videos and in content made for your brand.</span><span class="es">Una cara y una voz para productos que encajan con su vida diaria, en sus videos y en contenido hecho para tu marca.</span></p>
           <a class="go" href="#ambassador"><span class="en">See how it works</span><span class="es">Ver cómo funciona</span> →</a></div></div>
         </div>
       </div></article>
-      <article class="ticket rise" tabindex="0" style="--r:1.1deg;margin-top:34px"><div class="ti">
+      <article class="ticket rise" tabindex="0"><div class="ti">
         <div class="stub"><span><span class="en">Admit one</span><span class="es">Entrada</span></span><b>Nº 02</b></div>
         <div class="ph"><img src="assets/img/frames/park-trio-4x3.webp" alt="Zandú and two musicians playing together in the park during a Live Session" style="object-position:50% 50%"></div>
         <div class="bd">
-          <div class="tlogo"><img src="assets/logos/ls-logo-ink.png" alt="Zandú Live Sessions"></div>
+          <div class="tlogo"><img src="assets/logos/ls-logo-white.png" alt="Zandú Live Sessions"></div>
           <div class="more"><div class="mi"><p><span class="en">Artists invited and filmed in different spaces, without an audience. Your instruments and gear on screen, in cinematic quality.</span><span class="es">Artistas invitados y grabados en distintos espacios, sin público. Tus instrumentos y equipos en pantalla, con calidad de cine.</span></p>
           <a class="go" href="#sessions"><span class="en">See the sessions</span><span class="es">Ver las sessions</span> →</a></div></div>
         </div>
       </div></article>
-      <article class="ticket rise" tabindex="0" style="--r:-.7deg"><div class="ti">
+      <article class="ticket rise" tabindex="0"><div class="ti">
         <div class="stub"><span><span class="en">Admit one</span><span class="es">Entrada</span></span><b>Nº 03</b></div>
         <div class="ph"><img src="assets/img/events/new-wide.webp" alt="Zandú playing in the middle of a full room, seen from among the audience" style="object-position:50% 50%"></div>
         <div class="bd">
-          <div class="tlogo"><img src="assets/logos/cabana-title-ink.png" alt="La Cabaña"></div>
+          <div class="tlogo"><img src="assets/logos/cabana-title-cream.png" alt="La Cabaña"></div>
           <div class="more"><div class="mi"><p><span class="en">A concert with an audience that takes an active part. Warm, close rooms where the public is part of the show.</span><span class="es">Un concierto con público que participa activamente. Espacios cálidos y cercanos donde la gente es parte del show.</span></p>
           <a class="go" href="#cabana"><span class="en">See the concert</span><span class="es">Ver el concierto</span> →</a></div></div>
         </div>
