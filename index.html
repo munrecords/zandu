@@ -1012,6 +1012,17 @@ html.tabbed{scroll-behavior:auto}
 }
 @media (max-width:900px){.pl-wrap{padding-top:18px!important}.room-wrap .note{position:static;display:block;margin:0 0 14px 4px}}
 @media (hover:none){.room .hint .en,.room .hint .es{font-size:0}.room .hint .en::after{content:"tap to fill the room";font-size:11px}.room .hint .es::after{content:"toca para llenar la sala";font-size:11px}}
+/* v42 wide 16:9 cards */
+@media (min-width:721px){
+ .paths-grid{grid-template-columns:1fr!important;max-width:900px;margin-left:auto;margin-right:auto;gap:clamp(28px,3.4vw,44px)}
+ .ticket .ti{aspect-ratio:16/9}
+ .ticket .ti::after{background:linear-gradient(180deg,rgba(10,14,8,.34) 0,rgba(10,14,8,0) 24%,rgba(10,14,8,0) 40%,rgba(10,14,8,.88) 100%)}
+ .ticket .bd{padding:0 34px 32px}
+ .ticket .stub{padding:22px 34px}
+ .ticket .tlogo img{height:56px}
+ .ticket .mi{max-width:520px}
+ .ticket p{font-size:16.5px}
+}
 @media (hover:none){.ticket .ti::before{opacity:.18}}
 @media (max-width:720px){.ticket .ti::before{opacity:.18}}
 </style>
@@ -1074,7 +1085,7 @@ html.tabbed{scroll-behavior:auto}
     <div class="paths-grid">
       <article class="ticket rise" tabindex="0"><div class="ti">
         <div class="stub"><span><span class="en">Admit one</span><span class="es">Entrada</span></span><b>Nº 01</b></div>
-        <div class="ph"><img src="assets/img/portraits/crouch.webp" alt="Zandú portrait" style="object-position:50% 22%"></div>
+        <div class="ph"><img src="assets/img/portraits/crouch.webp" alt="Zandú portrait" style="object-position:50% 14%"></div>
         <div class="bd">
           <div class="tlogo"><img src="assets/logos/zandu-cream.png" alt="Zandú"><span class="tsub"><span class="en">ambassador</span><span class="es">embajador</span></span></div>
           <div class="more"><div class="mi"><p><span class="en">A face and a voice for products that fit his everyday life, in his videos and in content made for your brand.</span><span class="es">Una cara y una voz para productos que encajan con su vida diaria, en sus videos y en contenido hecho para tu marca.</span></p>
@@ -1838,6 +1849,7 @@ html.tabbed{scroll-behavior:auto}
     Array.prototype.forEach.call(document.querySelectorAll('nav.main a'),function(a){ a.classList.toggle('act',a.getAttribute('href')==='#'+k); });
     var nav=document.getElementById('nav'); if(nav) nav.classList.remove('open');
     window.scrollTo(0,0);
+    if(k==='home'){ var zi=document.querySelector('.hero h1 .zl img'); if(zi){ zi.style.animation='none'; void zi.offsetWidth; zi.style.animation=''; } }
   }
   window.zGo=function(h){ var k=key(h); try{ history.pushState(null,'',k==='home'?location.pathname+location.search:'#'+k); }catch(e){} show(k); };
   document.addEventListener('click',function(e){
