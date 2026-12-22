@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work with Zandú</title>
-<meta name="description" content="Three ways to work with Zandú: ambassador, Zandú Live Sessions and La Cabaña. Independent Latin artist from Miami.">
+<meta name="description" content="Three ways to be part of an independent music project: Zandú as your ambassador, Zandú Live Sessions and La Cabaña. Independent Latin artist from Miami.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zandú">
 <meta property="og:title" content="Work with Zandú">
-<meta property="og:description" content="Ambassador, Zandú Live Sessions and La Cabaña. Independent Latin artist from Miami.">
-<meta property="og:image" content="https://munrecords.github.io/zandu/assets/img/og.jpg?v=2">
+<meta property="og:description" content="Ambassador, Live Sessions and La Cabaña: three ways to be part of the project.">
+<meta property="og:image" content="https://munrecords.github.io/zandu/assets/img/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Work with Zandú: ambassador, Zandú Live Sessions and La Cabaña">
 <meta property="og:url" content="https://munrecords.github.io/zandu/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://munrecords.github.io/zandu/assets/img/og.jpg?v=2">
+<meta name="twitter:title" content="Work with Zandú">
+<meta name="twitter:description" content="Ambassador, Live Sessions and La Cabaña: three ways to be part of the project.">
+<meta name="twitter:image" content="https://munrecords.github.io/zandu/assets/img/og2.jpg">
 <link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Permanent Marker';src:url(assets/fonts/permanent-marker-latin-400-normal.woff2) format('woff2');font-display:swap}
@@ -959,9 +964,8 @@ html.tabbed{scroll-behavior:auto}
 
 
 /* v39 hero: "Work with" appears, then Zandú writes itself */
-@property --wp{syntax:'<number>';inherits:false;initial-value:112}
-.hero h1 .zl img{--wp:112;-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--wp)*1% - 34%),transparent calc(var(--wp)*1%));mask-image:linear-gradient(100deg,#000 calc(var(--wp)*1% - 34%),transparent calc(var(--wp)*1%));animation:zWrite 4.2s cubic-bezier(.37,0,.4,1) .6s both}
-@keyframes zWrite{from{--wp:0}to{--wp:140}}
+.hero h1 .zl img{-webkit-mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:zWrite 4.2s cubic-bezier(.37,0,.4,1) .6s both}
+@keyframes zWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 
 @keyframes zWith{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero h1 .zl img{animation:none;-webkit-mask-image:none;mask-image:none}.hero h1 .en,.hero h1 .es{animation:none}}
@@ -1005,8 +1009,10 @@ html.tabbed{scroll-behavior:auto}
 .ticket p{color:rgba(241,236,220,.94);font-size:15.5px}
 .ticket .go{color:var(--cream);border-bottom:1px solid rgba(241,236,220,.5);padding-bottom:3px;align-self:flex-start}
 @media (max-width:720px){
- .ticket .ti{aspect-ratio:auto;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
- .ticket .bd{position:relative;padding:0 22px 26px;gap:14px;margin-top:auto}
+ .ticket .ti{aspect-ratio:auto;min-height:392px;display:flex;flex-direction:column;justify-content:flex-end}
+ .ticket .bd{position:relative;padding:0 20px 22px;gap:12px;margin-top:auto}
+ .ticket .tlogo img{height:42px}
+ .ticket p{font-size:14.5px}
  .ticket .ti::after{background:linear-gradient(180deg,rgba(10,14,8,.3) 0,rgba(10,14,8,0) 22%,rgba(10,14,8,.5) 40%,rgba(10,14,8,.94) 100%)}
  .ticket:hover,.ticket:focus,.ticket.open{transform:none!important}
 }
