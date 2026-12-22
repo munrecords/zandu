@@ -190,6 +190,8 @@
       e.stopPropagation();
       e.preventDefault();
       setSound(t._hv, !t._hv.sound);
+      /* a mouse/touch click must not leave the ticket "focused" (CSS :focus keeps it lifted and open) */
+      if (e.detail > 0) { try { t.blur(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); } catch (x) {} }
     }, true);
     grid.addEventListener('keydown', function (e) {
       var t = e.target.closest && e.target.closest('.ticket');
@@ -204,4 +206,37 @@
 
   run();
   if (!started) document.addEventListener('DOMContentLoaded', run);
+})();
+
+/* Logo "Zandú writes itself": restart the animation once the logo image is decoded and the first video is playing,
+   so heavy video loading on slow connections can't make it finish before it is seen. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function go() {
+    var img = document.querySelector('.hero h1 .zl img');
+    if (!img) return;
+    img.style.animation = 'none';
+    var done = false;
+    function play() {
+      if (done) return;
+      done = true;
+      void img.offsetWidth;
+      img.style.animation = '';
+    }
+    var ready = img.decode ? img.decode().catch(function () {}) : new Promise(function (r) {
+      if (img.complete) r(); else img.addEventListener('load', r);
+    });
+    var vid = new Promise(function (r) {
+      var vs = document.querySelectorAll('video.hv-v');
+      if (!vs.length) return r();
+      for (var i = 0; i < vs.length; i++) {
+        if (!vs[i].paused && vs[i].currentTime > 0) return r();
+        vs[i].addEventListener('playing', function () { r(); }, { once: true });
+      }
+    });
+    var cap = new Promise(function (r) { setTimeout(r, 3000); });
+    Promise.all([ready, Promise.race([vid, cap])]).then(function () { setTimeout(play, 250); });
+    setTimeout(play, 7000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
