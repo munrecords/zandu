@@ -941,6 +941,22 @@ html.tabbed{scroll-behavior:auto}
 
 .lad-step li.inh{opacity:.6}
 
+
+/* v38 mobile: everything readable without hover, menu CTA */
+.nav-cta{display:none}
+@media (max-width:1120px){nav.main .nav-cta{display:block;margin-top:14px;padding:14px 16px 12px!important;text-align:center;background:var(--cream);color:var(--ink)!important;background-image:none!important;border:0}}
+@media (max-width:720px){
+ .moments.hlg li{height:auto}
+ .moments.hlg .sh,.moments.hlg li.open .sh{position:relative;min-height:0;transform:rotate(var(--r,0deg))!important}
+ .moments.hlg .more{grid-template-rows:1fr;opacity:1}
+ .moments.hlg .sh h4{margin-bottom:14px}
+ .moments.hlg .pp{opacity:1;transform:rotate(var(--pr,0deg)) scale(1);animation:none}
+ .ticket .more{grid-template-rows:1fr;opacity:1}
+ .ticket .bd{gap:14px}
+ .ticket:hover,.ticket:focus,.ticket.open{transform:rotate(var(--r,0deg))}
+}
+@media (hover:none){.ticket .more{grid-template-rows:1fr!important;opacity:1}.ticket:hover,.ticket:focus{transform:rotate(var(--r,0deg))}}
+
 /* v35 unimet video */
 .moments.hlg .mi .bl.um{height:auto;max-height:46px;max-width:62%}
 .moments.hlg .mi .yt{position:relative;display:block;text-decoration:none;color:var(--ink);margin-top:4px;background:#fbf8ee;padding:5px 5px 8px;box-shadow:0 2px 6px rgba(0,0,0,.28);transform:rotate(-1.4deg);transition:transform .25s}
@@ -965,6 +981,7 @@ html.tabbed{scroll-behavior:auto}
       <a href="#insights">Insights</a>
       <a href="#team"><span class="en">Team</span><span class="es">Equipo</span></a>
       <a href="#support"><span class="en">Support</span><span class="es">Apoyar</span></a>
+      <a class="nav-cta" href="#contact"><span class="en">Work with Zandú</span><span class="es">Colabora con Zandú</span></a>
     </nav>
     <div class="hdr-right">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><span>/</span><button type="button" data-set="es">ES</button></div>
@@ -1536,9 +1553,13 @@ html.tabbed{scroll-behavior:auto}
   if (yt.playlistId){ $('#ytChannel').href = 'https://www.youtube.com/playlist?list='+encodeURIComponent(yt.playlistId); $('#playlistFac').href = $('#ytChannel').href; }
   var CANEMBED = /^https?:/.test(location.protocol);
   if (yt.playlistId && CANEMBED){
-    var pb = $('#playlistBox'); pb.innerHTML='';
-    var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(yt.playlistId);
-    f.loading='lazy'; f.allowFullscreen = true; f.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; pb.appendChild(f);
+    var pb = $('#playlistBox'), fac = $('#playlistFac');
+    fac.addEventListener('click', function(e){
+      e.preventDefault();
+      var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(yt.playlistId)+'&autoplay=1&rel=0';
+      f.allowFullscreen = true; f.allow='autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.title='Zandú Live Sessions playlist';
+      pb.innerHTML=''; pb.appendChild(f);
+    });
   }
 
 
@@ -1577,7 +1598,7 @@ html.tabbed{scroll-behavior:auto}
     t.addEventListener('click',function(e){
       if(e.target.closest('a.go')) return;
       var touch=window.matchMedia('(hover:none)').matches;
-      if(touch && !t.classList.contains('open')){ $$('.ticket.open').forEach(function(x){x.classList.remove('open');}); t.classList.add('open'); return; }
+      if(false && touch && !t.classList.contains('open')){ $$('.ticket.open').forEach(function(x){x.classList.remove('open');}); t.classList.add('open'); return; }
       if(go){ var h=go.getAttribute('href'); if(window.zGo){ window.zGo(h); } else { var el=document.querySelector(h); if(el) el.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',h); } }
     });
     t.addEventListener('keydown',function(e){ if(e.key==='Enter' && go){ go.click(); } });
