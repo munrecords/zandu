@@ -91,8 +91,14 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .panel:hover video,.panel:hover .ph{transform:scale(1.045)}
 .panel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,6,.45) 0,rgba(8,10,6,0) 26%,rgba(8,10,6,0) 42%,rgba(8,10,6,.9) 100%)}
 .pc{position:absolute;z-index:2;left:clamp(22px,2.6vw,40px);right:clamp(22px,2.6vw,40px);bottom:clamp(24px,3vw,44px)}
-.pc .no{display:block;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:12px}
+.pc .no{display:block;text-transform:uppercase;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:12px}
 .pc h2{font-size:clamp(40px,4.2vw,64px);line-height:.98;font-weight:500}
+.pc h2.tl{line-height:0;margin:0}
+.pc .lgo{display:block;height:auto;filter:drop-shadow(0 2px 16px rgba(0,0,0,.5))}
+.pc .lgo.ls{width:clamp(210px,19vw,300px)}
+.pc .lgo.cb{width:clamp(200px,18vw,290px)}
+.pc .zl.pz{display:block;width:clamp(180px,16vw,270px);margin:0;filter:drop-shadow(0 2px 16px rgba(0,0,0,.5))}
+.pc .zl.go img{animation-duration:2.6s}
 .pc p{margin-top:12px;font-size:14.5px;line-height:1.6;color:rgba(241,236,220,.8);max-width:34ch}
 .pc .more{display:inline-flex;gap:10px;margin-top:20px;font-weight:600;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:gap .3s,color .3s}
 .panel:hover .pc .more,.pc .more:hover{gap:18px;color:var(--sand)}
@@ -280,8 +286,8 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <video muted loop playsinline autoplay preload="auto" poster="../assets/img/portraits/crouch.webp"><source src="../assets/video/home-ambassador.mp4" type="video/mp4"></video>
       <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
       <div class="pc">
-        <span class="no">01</span>
-        <h2><span class="en">Ambassador</span><span class="es">Embajador</span></h2>
+        <span class="no">01 · <span class="en">Ambassador</span><span class="es">Embajador</span></span>
+        <h2 class="tl"><span class="zl pz" id="pz"><img src="../assets/logos/zandu-cream.png" alt="Zandú"></span></h2>
         <p><span class="en">The face and voice for products that fit his everyday life.</span><span class="es">La cara y la voz de productos que encajan con su vida diaria.</span></p>
         <a class="more" href="#ambassador"><span class="en">Explore</span><span class="es">Explorar</span></a>
       </div>
@@ -292,7 +298,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
       <div class="pc">
         <span class="no">02</span>
-        <h2>Live Sessions</h2>
+        <h2 class="tl"><img class="lgo ls" src="../assets/logos/ls-logo-white.png" alt="Zandú Live Sessions"></h2>
         <p><span class="en">Live music filmed with no audience. Your gear on screen, in cinematic quality.</span><span class="es">Música en vivo grabada sin público. Tus equipos en pantalla, con calidad de cine.</span></p>
         <a class="more" href="#sessions"><span class="en">Explore</span><span class="es">Explorar</span></a>
       </div>
@@ -303,7 +309,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
       <div class="pc">
         <span class="no">03</span>
-        <h2>La Cabaña</h2>
+        <h2 class="tl"><img class="lgo cb" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña"></h2>
         <p><span class="en">A concert where the audience takes an active part.</span><span class="es">Un concierto donde el público participa activamente.</span></p>
         <a class="more" href="#cabana"><span class="en">Explore</span><span class="es">Explorar</span></a>
       </div>
@@ -330,7 +336,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <li class="rise"><a class="yt" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><figure><img src="../assets/img/hq/hl-cosaloca.webp" alt="Zandú playing his acrylic guitar on a balcony, from the video Qué cosa tan loca" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">Viral during the pandemic</span><span class="es">Viral en pandemia</span></h3><p><span class="en">“Qué cosa tan loca” was covered by CNN and Telemundo and went viral in countries as far as Bangladesh, taking his career international.</span><span class="es">“Qué cosa tan loca” fue cubierta por CNN y Telemundo y se hizo viral en países tan lejanos como Bangladesh, y llevó su carrera al plano internacional.</span></p><a class="link" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><span class="en">Watch “Qué cosa tan loca”</span><span class="es">Ver “Qué cosa tan loca”</span></a></li>
       <li class="rise"><figure><img src="../assets/img/hq/hl-teresa.webp" alt="Zandú on stage at Teatro Teresa Carreño" loading="lazy"></figure><h3>Teatro Teresa Carreño</h3><p><span class="en">Symphonic concert with Felipe Peláez at the most important theater in Venezuela. And an exclusive candlelit concert in Zurich, where the audience asked him to repeat “Esta me la dedico”.</span><span class="es">Concierto sinfónico con Felipe Peláez en el teatro más importante de Venezuela. Y un concierto exclusivo a la luz de las velas en Zúrich, donde el público le pidió repetir “Esta me la dedico”.</span></p></li>
       <li class="rise"><figure><img src="../assets/img/hq/hl-exec.webp" alt="Zandú speaking on an industry panel" loading="lazy"><img class="lg" src="../assets/logos/spozz-white.png" alt="SPOZZ"></figure><h3><span class="en">Music executive</span><span class="es">Ejecutivo musical</span></h3><p><span class="en">Degree in Foreign Trade. Co-founder and Latin America representative of SPOZZ, he advises music projects and connects industry players across Spanish-speaking markets.</span><span class="es">Licenciado en Comercio Exterior. Cofundador y representante para Latinoamérica de SPOZZ, asesora proyectos musicales y conecta a la industria en los mercados de habla hispana.</span></p><a class="link" href="https://spozz.club" target="_blank" rel="noopener">spozz.club</a></li>
-      <li class="rise"><figure><img src="../assets/img/hq/hl-cab-flash.webp" alt="Zandú singing while the audience lights up their phone flashlights" loading="lazy"><img class="lg" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
+      <li class="rise"><figure><img src="../assets/img/hq/hl-cab-flash-soft.webp" alt="Zandú singing while the audience lights up their phone flashlights" loading="lazy"><img class="lg" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
     </ul>
     <div class="stats rise">
       <div><b>400K+</b><span><span class="en">followers across his platforms</span><span class="es">seguidores en sus plataformas</span></span></div>
@@ -410,7 +416,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
 <!-- LA CABAÑA -->
 <section class="path alt" id="cabana" style="padding-top:0">
   <div class="cab-hero">
-    <img class="bg" src="../assets/img/hq/cab-flash-wide.webp" alt="Zandú playing for a room full of phone flashlights at La Cabaña" loading="lazy" style="object-position:50% 45%">
+    <img class="bg" src="../assets/img/hq/cab-flash-soft.webp" alt="Zandú playing for a room full of phone flashlights at La Cabaña" loading="lazy" style="object-position:50% 45%">
     <img class="t" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña" loading="lazy">
   </div>
   <div class="wrap">
@@ -426,7 +432,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
         </ul>
         <div class="actions"><a class="btn solid" href="#contact" data-subject="La Cabaña"><span class="en">Host or join La Cabaña</span><span class="es">Sé parte de La Cabaña</span></a></div>
       </div>
-      <figure class="rise"><img src="../assets/img/hq/cab-audience-4x5.webp" alt="Audience raising their hands during a La Cabaña concert" loading="lazy" style="aspect-ratio:4/5;object-position:50% 40%"></figure>
+      <figure class="rise"><img src="../assets/img/hq/cab-lamp-4x5.webp" alt="Zandú singing under the warm lamplight at a La Cabaña concert" loading="lazy" style="aspect-ratio:4/5;object-position:50% 30%"></figure>
     </div>
     <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
     <ol class="lv">
@@ -524,6 +530,15 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   Promise.all([ready,Promise.race([firstVid,new Promise(function(r){setTimeout(r,2500)})])]).then(function(){setTimeout(writeLogo,250)});
   setTimeout(writeLogo,5000);
 
+  /* panel logo (Zandú) writes itself when the panels come into view, and again on hover */
+  var pz=document.getElementById('pz');
+  if(pz){
+    var replay=function(){pz.classList.remove('go');void pz.offsetWidth;pz.classList.add('go')};
+    var pzDone=false;
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(en){if(en.isIntersecting&&!pzDone){pzDone=true;replay();o.disconnect()}})},{threshold:.5}).observe(pz)}else{pz.classList.add('go')}
+    var pzp=pz.closest('.panel');
+    if(pzp&&window.matchMedia&&window.matchMedia('(hover:hover)').matches){var busy=false;pzp.addEventListener('mouseenter',function(){if(busy||!pzDone)return;busy=true;replay();setTimeout(function(){busy=false},2800)})}
+  }
   /* panels: muted loop; tap = sound on/off; link or Explore goes to the section */
   var panels=[].slice.call(document.querySelectorAll('.panel'));
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
