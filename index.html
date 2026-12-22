@@ -506,6 +506,13 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .city-row li{display:inline-flex;align-items:center;gap:10px;padding:6px 4px;background:none;color:var(--fg);box-shadow:none;transform:none;transition:transform .25s;font-family:inherit;font-weight:700;font-size:clamp(16px,1.5vw,19px);letter-spacing:.01em;line-height:1.1;text-transform:none}
 .city-row li:hover{transform:scale(1.06)}
 .city-row .flag{width:27px;height:18px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+/* v34 cities: one single row on desktop, scales with the container */
+.cities{container-type:inline-size}
+@container (min-width:960px){
+  .city-row{flex-wrap:nowrap;justify-content:space-between;gap:0 .9em;font-size:min(18px,calc(100cqw / 88))}
+  .city-row li{font-size:1em;gap:.4em;padding:6px 0;white-space:nowrap}
+  .city-row .flag{width:1.3em;height:.87em}
+}
 /* v12 insights */
 .ins-donut{display:flex;flex-direction:column;align-items:flex-start}
 #insights .ins-top-r{display:flex;flex-direction:column;gap:10px}
