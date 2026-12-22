@@ -957,6 +957,15 @@ html.tabbed{scroll-behavior:auto}
 }
 @media (hover:none){.ticket .more{grid-template-rows:1fr!important;opacity:1}.ticket:hover,.ticket:focus{transform:rotate(var(--r,0deg))}}
 
+
+/* v39 hero: "Work with" appears, then Zandú writes itself */
+@property --wp{syntax:'<number>';inherits:false;initial-value:112}
+.hero h1 .zl img{--wp:112;-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--wp)*1% - 14%),transparent calc(var(--wp)*1%));mask-image:linear-gradient(100deg,#000 calc(var(--wp)*1% - 14%),transparent calc(var(--wp)*1%));animation:zWrite 2.1s cubic-bezier(.45,.05,.35,1) .75s both}
+@keyframes zWrite{from{--wp:0}to{--wp:128}}
+.hero h1 .en,.hero h1 .es{animation:zWith .7s cubic-bezier(.2,.7,.2,1) .05s both}
+@keyframes zWith{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .zl img{animation:none;-webkit-mask-image:none;mask-image:none}.hero h1 .en,.hero h1 .es{animation:none}}
+
 /* v35 unimet video */
 .moments.hlg .mi .bl.um{height:auto;max-height:46px;max-width:62%}
 .moments.hlg .mi .yt{position:relative;display:block;text-decoration:none;color:var(--ink);margin-top:4px;background:#fbf8ee;padding:5px 5px 8px;box-shadow:0 2px 6px rgba(0,0,0,.28);transform:rotate(-1.4deg);transition:transform .25s}
