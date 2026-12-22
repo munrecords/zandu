@@ -159,10 +159,16 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 @media (hover:none){.strip figcaption{opacity:1;transform:none}}
 .strip figure:hover img{transform:scale(1.04)}
 .lv{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
-.lv li{border-top:1px solid var(--line);padding-top:26px}
+.lv>li{border-top:1px solid var(--line);padding-top:26px}
 .lv .n{display:block;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:18px}
 .lv h4{font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.1;margin-bottom:12px;font-weight:600;letter-spacing:-.025em}
 .lv p{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:36ch}
+.lv p.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-bottom:16px;max-width:none}
+.lv ul{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.lv ul li{position:relative;padding:0 0 0 20px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.lv ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--sand)}
+.lv ul li.inc{color:var(--sand);font-size:12.5px;letter-spacing:.04em;padding-left:0;margin-bottom:2px}
+.lv ul li.inc::before{display:none}
 .lv-title{margin-top:clamp(56px,7vw,100px)}
 .lv-title+.lv{margin-top:26px}
 .fine{margin-top:34px;font-size:13px;color:var(--ink3);max-width:60ch}
@@ -408,11 +414,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <figure class="rise"><img src="../assets/img/frames/park-trio-4x3.webp" alt="Zandú and two musicians playing together in the park during a Live Session" loading="lazy" style="aspect-ratio:4/5;object-position:46% 50%"></figure>
     </div>
     <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
-    <ol class="lv">
-      <li class="rise"><span class="n">01</span><h4><span class="en">In the scene</span><span class="es">En escena</span></h4><p><span class="en">Your product appears in the scene, with credits at the end.</span><span class="es">Tu producto aparece en escena, con créditos al final.</span></p></li>
-      <li class="rise"><span class="n">02</span><h4><span class="en">In their hands</span><span class="es">En sus manos</span></h4><p><span class="en">Zandú, his musicians and guest artists play your product and create content with it.</span><span class="es">Zandú, sus músicos y artistas invitados tocan tu producto y crean contenido con él.</span></p></li>
-      <li class="rise"><span class="n">03</span><h4><span class="en">Built around your brand</span><span class="es">Construida alrededor de tu marca</span></h4><p><span class="en">A session designed around your brand.</span><span class="es">Una session diseñada alrededor de tu marca.</span></p></li>
-    </ol>
+    <ol class="lv"><li class="rise"><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p class="tag"><span class="en">Zandú with your product</span><span class="es">Zandú con tu producto</span></p><ul><li><span class="en">A one-off piece of content by Zandú with your product</span><span class="es">Un contenido puntual de Zandú con tu producto</span></li></ul></li><li class="rise"><span class="n">02</span><h4><span class="en">In the Live Sessions</span><span class="es">En las Live Sessions</span></h4><p class="tag"><span class="en">Your brand in the session</span><span class="es">Tu marca en la session</span></p><ul><li class="inc"><span class="en">Everything in level 01, plus:</span><span class="es">Todo lo del nivel 01, y además:</span></li><li><span class="en">Your instrument or product appears in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto aparece en las Zandú Live Sessions</span></li><li><span class="en">Content created with your brand</span><span class="es">Contenido creado con tu marca</span></li><li><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li></ul></li><li class="rise"><span class="n">03</span><h4><span class="en">Made for your brand</span><span class="es">Hecho para tu marca</span></h4><p class="tag"><span class="en">The full brand experience</span><span class="es">La experiencia completa de marca</span></p><ul><li class="inc"><span class="en">Everything in level 02, plus:</span><span class="es">Todo lo del nivel 02, y además:</span></li><li><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li></ol>
     <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
   </div>
 </section>
@@ -420,7 +422,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
 <!-- LA CABAÑA -->
 <section class="path alt" id="cabana" style="padding-top:0">
   <div class="cab-hero">
-    <img class="bg pano" src="../assets/img/hq/cab-pano-vivid.webp" alt="Panoramic view of La Cabaña: Zandú playing in the middle of the audience under hanging lanterns" loading="lazy">
+    <img class="bg" src="../assets/img/hq/cab-lanterns-vivid.webp" alt="Zandú sharing his music with an audience under hanging lanterns, with La Cabaña on the shelf behind him" loading="lazy" style="object-position:50% 50%">
     <img class="t lant" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña" loading="lazy">
   </div>
   <div class="wrap">
@@ -439,11 +441,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       <figure class="rise"><img src="../assets/img/hq/cab-lamp-4x5.webp" alt="Zandú singing under the warm lamplight at a La Cabaña concert" loading="lazy" style="aspect-ratio:4/5;object-position:50% 30%"></figure>
     </div>
     <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
-    <ol class="lv">
-      <li class="rise"><span class="n">01</span><h4><span class="en">Activation</span><span class="es">Activación</span></h4><p><span class="en">An activation at the concert or a one-off piece of content with your product.</span><span class="es">Una activación en el concierto o un contenido puntual con tu producto.</span></p></li>
-      <li class="rise"><span class="n">02</span><h4><span class="en">On camera</span><span class="es">En cámara</span></h4><p><span class="en">Your brand is part of the recording, with credits at the end.</span><span class="es">Tu marca es parte de la grabación, con créditos al final.</span></p></li>
-      <li class="rise"><span class="n">03</span><h4><span class="en">Presented by your brand</span><span class="es">Presentado por tu marca</span></h4><p><span class="en">An exclusive night presented by your brand: presence on camera, logos at the end, photography and one-off brand content.</span><span class="es">Una noche exclusiva presentada por tu marca: presencia en cámara, logos al final, fotografía y contenido puntual de marca.</span></p></li>
-    </ol>
+    <ol class="lv"><li class="rise"><span class="n">01</span><h4><span class="en">Activation</span><span class="es">Activación</span></h4><p class="tag"><span class="en">Your brand in the space</span><span class="es">Tu marca en el espacio</span></p><ul><li><span class="en">An offline activation of your brand at the concert</span><span class="es">Una activación offline de tu marca en el concierto</span></li><li><span class="en">A one-off piece of content by Zandú with your product</span><span class="es">Un contenido puntual de Zandú con tu producto</span></li></ul></li><li class="rise"><span class="n">02</span><h4><span class="en">On the set</span><span class="es">En el set</span></h4><p class="tag"><span class="en">Your product in the scene</span><span class="es">Tu producto en escena</span></p><ul><li class="inc"><span class="en">Everything in level 01, plus:</span><span class="es">Todo lo del nivel 01, y además:</span></li><li><span class="en">Your product appears in the scene, in La Cabaña recording and on set</span><span class="es">Tu producto aparece en escena, en la grabación de La Cabaña y en el set</span></li><li><span class="en">Content by Zandú with your product</span><span class="es">Contenido de Zandú con tu producto</span></li><li><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li></ul></li><li class="rise"><span class="n">03</span><h4><span class="en">Presented by your brand</span><span class="es">Presentada por tu marca</span></h4><p class="tag"><span class="en">Your night, only yours</span><span class="es">Tu noche, solo tuya</span></p><ul><li class="inc"><span class="en">Everything in level 02, plus:</span><span class="es">Todo lo del nivel 02, y además:</span></li><li><span class="en">The session is presented exclusively by your brand</span><span class="es">La session es presentada única y exclusivamente por tu marca</span></li></ul></li></ol>
     <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
   </div>
 </section>
