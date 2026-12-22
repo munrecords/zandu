@@ -92,4 +92,4 @@ window.ZANDU_CONFIG = {
 };
 
 /* loads the home videos script */
-document.write('<script src="homevideo.js?v=3"><\/script>');
+document.write('<script src="homevideo.js?v=4"><\/script>');
