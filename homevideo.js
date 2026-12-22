@@ -1,8 +1,10 @@
 /* ============================================================
    HOME VIDEOS · muted looping video inside the 3 home tickets.
    Tap a ticket with a video = sound on / off. The "see more" link still goes to its section.
-   Videos are set in config.js > homeVideos. Empty = the ticket keeps its photo.
-   Safe by design: the photo stays until the video really plays.
+   Set in config.js > homeVideos. Each entry is one of:
+     { src: 'assets/video/home-x.mp4' }   own file (best: starts instantly, no player interface)
+     'YOUTUBE_ID' or { id: 'YOUTUBE_ID' } temporary fallback while the file is not ready
+   Empty = the ticket keeps its photo.
    ============================================================ */
 (function () {
   'use strict';
@@ -13,8 +15,10 @@
   if (reduce) return;
 
   var css = ''
-    + '.ticket .ph .hv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none;container-type:size;background:#10140d}'
+    + '.ticket.hv-has .ph img{opacity:0}'
+    + '.ticket .ph .hv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;pointer-events:none;container-type:size;background:#10140d}'
     + '.ticket.hv-on .ph .hv{opacity:1}'
+    + '.ticket .ph .hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}'
     + '.ticket .ph .hv iframe{position:absolute;left:50%;top:50%;border:0;pointer-events:none;width:100%;height:100%;'
     + 'width:max(100%,calc(100cqh * 16 / 9));height:max(100%,calc(100cqw * 9 / 16));transform:translate(-50%,-50%) scale(1.16)}'
     + '.ticket .hv-snd{position:absolute;top:14px;right:16px;z-index:3;display:none;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;'
@@ -44,7 +48,7 @@
   function norm(v) {
     if (!v) return null;
     if (typeof v === 'string') return { id: v };
-    return v.id ? v : null;
+    return (v.src || v.id) ? v : null;
   }
 
   function loadAPI(cb) {
@@ -64,39 +68,85 @@
   }
 
   function setSound(it, on) {
-    var p = it.p;
-    if (!p || !it.ready) return;
-    try {
-      if (on) {
-        items.forEach(function (o) { if (o !== it && o.sound) setSound(o, false); });
-        if (!it.sound) p.seekTo(it.start || 0, true);
-        p.unMute();
-        p.setVolume(100);
-        p.playVideo();
-      } else {
-        p.mute();
-      }
-    } catch (e) {}
+    if (on) items.forEach(function (o) { if (o !== it && o.sound) setSound(o, false); });
+    if (on && !it.sound && it.restart) it.restart();
+    if (it.setMuted) it.setMuted(!on);
     it.sound = !!on;
     it.t.classList.toggle('hv-sound', !!on);
   }
 
-  function play(it, yes) {
-    if (!it.ready) return;
-    try {
-      if (yes) { it.p.playVideo(); }
-      else { if (it.sound) setSound(it, false); it.p.pauseVideo(); }
-    } catch (e) {}
+  /* ---- own mp4 file: instant, no player interface ---- */
+  function buildFile(it, wrap, cfg) {
+    var v = document.createElement('video');
+    v.className = 'hv-v';
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('disablepictureinpicture', ''); v.setAttribute('disableremoteplayback', '');
+    v.preload = 'auto';
+    if (cfg.poster) v.poster = cfg.poster;
+    v.src = cfg.src;
+    wrap.appendChild(v);
+    var shown = false;
+    function show() { if (!shown) { shown = true; it.t.classList.add('hv-on'); } }
+    v.addEventListener('playing', show);
+    v.addEventListener('timeupdate', function () { if (v.currentTime > 0.05) show(); });
+    v.addEventListener('error', function () { it.t.classList.remove('hv-has'); });
+    it.ready = true;
+    it.setMuted = function (m) {
+      v.muted = m;
+      if (!m) { v.volume = 1; var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.muted = true; it.sound = false; it.t.classList.remove('hv-sound'); }); }
+    };
+    it.restart = function () { try { v.currentTime = 0; } catch (e) {} };
+    it.play = function (yes) {
+      if (yes) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else { if (it.sound) setSound(it, false); v.pause(); }
+    };
+    var tryPlay = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    v.addEventListener('canplay', tryPlay);
+    tryPlay();
   }
 
-  function build(t, cfg, i) {
+  /* ---- YouTube (temporary fallback): the video appears only after YouTube hides its own title bar ---- */
+  function buildYT(it, wrap, cfg) {
+    var slot = document.createElement('div');
+    wrap.appendChild(slot);
+    var start = +cfg.start || 0, end = +cfg.end || 0, revealT = 0;
+    var vars = {
+      autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, loop: 1,
+      playlist: cfg.id, modestbranding: 1, playsinline: 1, rel: 0, cc_load_policy: 0, origin: location.origin
+    };
+    if (start) vars.start = start;
+    if (end) vars.end = end;
+    var p = null;
+    loadAPI(function () {
+      p = new YT.Player(slot, {
+        videoId: cfg.id,
+        playerVars: vars,
+        events: {
+          onReady: function () { it.ready = true; try { p.mute(); p.playVideo(); } catch (e) {} },
+          onStateChange: function (e) {
+            if (e.data === 1 && !it.t.classList.contains('hv-on') && !revealT) {
+              revealT = setTimeout(function () { revealT = 0; it.t.classList.add('hv-on'); }, 3400);
+            }
+            if (e.data === 0) { try { p.seekTo(start, true); p.playVideo(); } catch (x) {} }
+          }
+        }
+      });
+    });
+    it.setMuted = function (m) {
+      try { if (m) { p.mute(); } else { p.unMute(); p.setVolume(100); p.playVideo(); } } catch (e) {}
+    };
+    /* YouTube keeps playing while off screen (pausing would bring its title bar back) */
+    it.play = function (yes) { if (!yes && it.sound) setSound(it, false); };
+  }
+
+  function build(t, cfg) {
     var ph = t.querySelector('.ph');
     var ti = t.querySelector('.ti');
     if (!ph || !ti) return;
+    t.classList.add('hv-has');
     var wrap = document.createElement('div');
     wrap.className = 'hv';
-    var slot = document.createElement('div');
-    wrap.appendChild(slot);
     ph.appendChild(wrap);
     var badge = document.createElement('div');
     badge.className = 'hv-snd';
@@ -104,52 +154,30 @@
     badge.innerHTML = ICON_OFF + ICON_ON + LABEL;
     ti.appendChild(badge);
 
-    var it = { t: t, cfg: cfg, start: +cfg.start || 0, end: +cfg.end || 0, ready: false, sound: false, visible: false, p: null };
+    var it = { t: t, ready: false, sound: false, visible: false };
     items.push(it);
     t._hv = it;
-
-    var vars = {
-      autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, loop: 1,
-      playlist: cfg.id, modestbranding: 1, playsinline: 1, rel: 0, cc_load_policy: 0,
-      origin: location.origin
-    };
-    if (it.start) vars.start = it.start;
-    if (it.end) vars.end = it.end;
-
-    loadAPI(function () {
-      it.p = new YT.Player(slot, {
-        videoId: cfg.id,
-        playerVars: vars,
-        events: {
-          onReady: function () {
-            it.ready = true;
-            try { it.p.mute(); if (it.visible) it.p.playVideo(); } catch (e) {}
-          },
-          onStateChange: function (e) {
-            if (e.data === 1) { t.classList.add('hv-on'); }
-            if (e.data === 0) { try { it.p.seekTo(it.start || 0, true); it.p.playVideo(); } catch (x) {} }
-          }
-        }
-      });
-    });
+    if (cfg.src) buildFile(it, wrap, cfg); else buildYT(it, wrap, cfg);
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (en) {
           it.visible = en.isIntersecting && en.intersectionRatio > 0.3;
-          play(it, it.visible && !document.hidden);
+          if (it.play) it.play(it.visible && !document.hidden);
         });
       }, { threshold: [0, 0.3, 0.6] }).observe(t);
-    } else {
-      it.visible = true;
     }
   }
 
+  var started = false;
   function run() {
+    if (started) return;
     var tickets = document.querySelectorAll('.paths-grid .ticket');
+    if (!tickets.length) return;
+    started = true;
     ORDER.forEach(function (k, i) {
       var cfg = norm(HV[k]);
-      if (cfg && tickets[i]) build(tickets[i], cfg, i);
+      if (cfg && tickets[i]) build(tickets[i], cfg);
     });
     if (!items.length) return;
 
@@ -170,10 +198,10 @@
     }, true);
 
     document.addEventListener('visibilitychange', function () {
-      items.forEach(function (it) { play(it, it.visible && !document.hidden); });
+      items.forEach(function (it) { if (it.play && it.t._hv && it.t.querySelector('video')) it.play(it.visible && !document.hidden); });
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  run();
+  if (!started) document.addEventListener('DOMContentLoaded', run);
 })();
