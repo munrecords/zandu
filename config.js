@@ -35,7 +35,7 @@ window.ZANDU_CONFIG = {
   homeVideos: {
     ambassador: 'rVTroeNTAfY',   /* Zandu x Portland Leather */
     sessions: 'IWHwTtoilXg',     /* Zandu Live Sessions: Aunque Duela */
-    cabana: ''                   /* La Cabaña clip, coming soon */
+    cabana: 'QDcEc3mPM2I'        /* Zandu Teaser La Cabaña */
   },
 
   /* "Who is Zandú" video (EPK video) */
