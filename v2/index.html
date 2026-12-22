@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with Zandú</title>
+<meta name="description" content="Three ways to be part of an independent music project: Zandú as your ambassador, Zandú Live Sessions and La Cabaña. Independent Latin artist from Miami.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work with Zandú">
+<meta property="og:description" content="Ambassador, Live Sessions and La Cabaña: three ways to be part of the project.">
+<meta property="og:image" content="https://munrecords.github.io/zandu/assets/img/og2.jpg">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;src:url(../assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(../assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Montserrat';font-weight:400;src:url(../assets/fonts/montserrat-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(../assets/fonts/montserrat-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Montserrat';font-weight:600;src:url(../assets/fonts/montserrat-latin-600-normal.woff2) format('woff2');font-display:swap}
+
+:root{
+  --bg:#0e110b; --bg2:#13170f; --ink:#f1ecdc; --ink2:rgba(241,236,220,.68); --ink3:rgba(241,236,220,.42);
+  --line:rgba(241,236,220,.14); --sand:#e6d39a; --paper:#efe6d0; --paper-ink:#1b1f16; --paper-ink2:rgba(27,31,22,.7);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html[data-lang="en"] .es{display:none!important}
+html[data-lang="es"] .en{display:none!important}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+section{padding-block:clamp(84px,11vw,160px)}
+.k{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(42px,6.4vw,92px)}
+h2 em,h1 em{font-style:italic}
+.lede{font-size:clamp(16px,1.35vw,18.5px);line-height:1.75;color:var(--ink2);max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:17px 28px;border:1px solid var(--ink);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--sand);border-color:var(--sand)}
+.link{font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink3);padding-bottom:6px;transition:border-color .3s,color .3s}
+.link:hover{color:var(--sand);border-color:var(--sand)}
+.rise{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.in,.no-js .rise{opacity:1;transform:none}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(14,17,11,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;max-width:none}
+.brand img{height:26px;width:auto;opacity:.95}
+nav.main{display:flex;gap:34px}
+nav.main a{font-weight:600;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink2);transition:color .25s}
+nav.main a:hover{color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:22px}
+.lang{display:flex;gap:8px;font-weight:600;font-size:11.5px;letter-spacing:.16em;color:var(--ink3)}
+.lang button{color:var(--ink3);letter-spacing:inherit;padding:4px 2px}
+html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set="es"]{color:var(--ink)}
+.hdr-cta{padding:12px 20px;font-size:11px}
+
+/* hero: full-bleed photo now, video later (set HERO_VIDEO in the script) */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(36px,6vw,84px);overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-1;background:#080a06}
+.hbg img,.hbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.62) 0,rgba(8,10,6,0) 24%,rgba(8,10,6,0) 38%,rgba(8,10,6,.55) 66%,rgba(8,10,6,.94) 100%)}
+.hero .wrap{max-width:none}
+.hero .k{display:block;margin-bottom:clamp(16px,2.4vw,30px);color:var(--ink)}
+.hero h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.1em .32em;font-size:clamp(46px,7.4vw,118px);line-height:.95;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.zl{display:inline-block;width:clamp(240px,34vw,520px);line-height:0;margin-bottom:.04em}
+.zl img{width:100%;height:auto;-webkit-mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.zl.go img{animation:zWrite 3.8s cubic-bezier(.37,0,.4,1) both}
+@keyframes zWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.hero .lede{margin-top:clamp(18px,2.4vw,30px);color:rgba(241,236,220,.86)}
+.hero .below{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero .scroll{font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+
+/* three panels */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bg)}
+.panel{position:relative;height:clamp(460px,74vh,760px);overflow:hidden;background:#000;cursor:pointer;isolation:isolate}
+.panel video,.panel .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.panel:hover video,.panel:hover .ph{transform:scale(1.045)}
+.panel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,6,.45) 0,rgba(8,10,6,0) 26%,rgba(8,10,6,0) 42%,rgba(8,10,6,.9) 100%)}
+.pc{position:absolute;z-index:2;left:clamp(22px,2.6vw,40px);right:clamp(22px,2.6vw,40px);bottom:clamp(24px,3vw,44px)}
+.pc .no{display:block;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:12px}
+.pc h2{font-size:clamp(34px,3.6vw,54px);line-height:1}
+.pc p{margin-top:12px;font-size:14.5px;line-height:1.6;color:rgba(241,236,220,.8);max-width:34ch}
+.pc .more{display:inline-flex;gap:10px;margin-top:20px;font-weight:600;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:gap .3s,color .3s}
+.panel:hover .pc .more,.pc .more:hover{gap:18px;color:var(--sand)}
+.snd{position:absolute;z-index:3;top:18px;right:18px;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;background:rgba(14,17,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(241,236,220,.2);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.snd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snd .on{display:none}
+.panel.sound .snd .on{display:inline}
+.panel.sound .snd .off{display:none}
+.panel.sound .snd{border-color:var(--sand);color:var(--sand)}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,7vw,120px);align-items:center}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about h2{margin:20px 0 28px}
+.about .lede+.lede{margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line)}
+.stats div{padding:28px 24px 0 0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.01em}
+.stats span{display:block;margin-top:12px;font-size:13.5px;color:var(--ink2);max-width:24ch;line-height:1.55}
+.where{margin-top:clamp(56px,7vw,90px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px}
+.where .k{color:var(--ink3);margin-right:6px}
+.where img{height:30px;width:auto;max-width:130px;object-fit:contain;filter:brightness(0) invert(1);opacity:.55}
+
+/* path sections */
+.path .head{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,7vw,120px);align-items:end}
+.path h2{margin:20px 0 26px}
+.path .head .actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.path .head figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.path.alt{background:var(--bg2)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(40px,5vw,72px)}
+.strip img{width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.strip figure{overflow:hidden}
+.strip figure:hover img{transform:scale(1.04)}
+.lv{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
+.lv li{border-top:1px solid var(--line);padding-top:26px}
+.lv .n{display:block;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:18px}
+.lv h4{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin-bottom:12px}
+.lv p{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:36ch}
+.lv-title{margin-top:clamp(56px,7vw,100px)}
+.lv-title+.lv{margin-top:26px}
+.fine{margin-top:34px;font-size:13px;color:var(--ink3);max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:30px;list-style:none}
+.facts li{font-size:14px;color:var(--ink2);padding-left:16px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--sand)}
+.big{margin-top:clamp(44px,6vw,80px);position:relative;display:block}
+.big img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.big .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(8,10,6,.05),rgba(8,10,6,.4));text-decoration:none}
+.big .play span{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border:1px solid var(--ink);background:rgba(14,17,11,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s}
+.big:hover .play span{background:var(--ink);color:var(--bg)}
+.big .play svg{width:12px;height:12px;fill:currentColor}
+.cab-hero{position:relative}
+.cab-hero img.bg{width:100%;height:clamp(420px,70vh,720px);object-fit:cover}
+.cab-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.3),rgba(8,10,6,.1) 40%,rgba(14,17,11,1))}
+.cab-hero .t{position:absolute;z-index:2;left:50%;bottom:clamp(30px,6vw,80px);transform:translateX(-50%);width:min(560px,70vw)}
+
+/* team */
+.team h2{margin:20px 0 clamp(40px,5vw,64px)}
+.dept{display:grid;grid-template-columns:minmax(180px,1fr) 4fr;gap:20px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,44px) 0;border-top:1px solid var(--line)}
+.dept:last-child{border-bottom:1px solid var(--line)}
+.dept h3{font-size:clamp(26px,2.6vw,36px);line-height:1.1}
+.dept h3 small{display:block;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,170px));gap:26px clamp(14px,1.6vw,24px)}
+.pgrid figure img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.03);transition:filter .6s}
+.pgrid figure:hover img{filter:none}
+.pgrid b{display:block;margin-top:12px;font-weight:600;font-size:13px;letter-spacing:.02em}
+.pgrid span{display:block;font-size:12px;color:var(--ink3);line-height:1.45;margin-top:2px}
+.pgrid a{font-size:12px;color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+.pgrid a:hover{color:var(--sand)}
+
+/* support */
+.support{padding-block:clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.support .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 40px}
+.support h3{font-size:clamp(30px,3.6vw,48px)}
+.support p{margin-top:10px;color:var(--ink2);max-width:52ch;font-size:15px}
+
+/* contact (paper) */
+.contact{background:var(--paper);color:var(--paper-ink)}
+.contact .k{color:#6a5a2a}
+.contact h2{margin:22px 0 clamp(32px,4vw,52px);max-width:14ch}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.contact .btn{border-color:var(--paper-ink);color:var(--paper-ink)}
+.contact .btn.solid{background:var(--paper-ink);color:var(--paper)}
+.contact .btn:hover{background:var(--paper-ink);color:var(--paper)}
+.contact dl{display:grid;gap:26px}
+.contact dt{font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6a5a2a;margin-bottom:6px}
+.contact dd{font-size:15.5px;line-height:1.65;color:var(--paper-ink)}
+.contact dd a{text-decoration:none;border-bottom:1px solid rgba(27,31,22,.3)}
+.contact dd a:hover{border-color:var(--paper-ink)}
+.socials{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer{background:var(--paper);color:var(--paper-ink);padding:0 0 44px}
+footer .row{border-top:1px solid rgba(27,31,22,.16);padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--paper-ink2)}
+footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
+
+@media (max-width:1100px){
+  nav.main{display:none}
+}
+@media (max-width:860px){
+  .panels{grid-template-columns:1fr}
+  .panel{height:clamp(420px,80vw,560px)}
+  .about .grid,.path .head,.contact .grid{grid-template-columns:1fr}
+  .about figure{max-width:420px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .lv{grid-template-columns:1fr}
+  .dept{grid-template-columns:1fr}
+  .hdr-cta{display:none}
+  .path .head figure{order:-1;max-width:460px}
+}
+@media (max-width:520px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .hdr-r{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rise{opacity:1;transform:none}
+  .zl img{-webkit-mask-image:none;mask-image:none}
+}
+</style>
+<noscript><style>.rise{opacity:1;transform:none}.zl img{-webkit-mask-image:none;mask-image:none}</style></noscript>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Zandú"><img src="../assets/logos/zandu-cream.png" alt="Zandú"></a>
+    <nav class="main">
+      <a href="#ambassador"><span class="en">Ambassador</span><span class="es">Embajador</span></a>
+      <a href="#sessions">Live Sessions</a>
+      <a href="#cabana">La Cabaña</a>
+      <a href="#about"><span class="en">About</span><span class="es">Quién es</span></a>
+      <a href="#team"><span class="en">Team</span><span class="es">Equipo</span></a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><span>/</span><button type="button" data-set="es">ES</button></div>
+      <a class="btn hdr-cta" href="#contact"><span class="en">Work with Zandú</span><span class="es">Colabora con Zandú</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg" id="hbg">
+    <img src="../assets/img/portraits/flag.webp" alt="Zandú singing and playing guitar at a La Cabaña concert" style="object-position:50% 10%">
+  </div>
+  <div class="wrap hero-in">
+    <span class="k"><span class="en">Miami · Independent Latin artist</span><span class="es">Miami · Artista latino independiente</span></span>
+    <h1><span class="en">Work <em>with</em></span><span class="es">Colabora <em>con</em></span><span class="zl" id="zl"><img src="../assets/logos/zandu-cream.png" alt="Zandú" id="zlImg"></span></h1>
+    <div class="below">
+      <p class="lede"><span class="en">Three ways to be part of an independent music project. Choose the one that fits your brand.</span><span class="es">Tres formas de ser parte de un proyecto musical independiente. Elige la que encaja con tu marca.</span></p>
+      <span class="scroll"><span class="en">Scroll</span><span class="es">Desliza</span> ↓</span>
+    </div>
+  </div>
+</section>
+
+  <div class="panels" id="panels">
+    <article class="panel" data-go="ambassador">
+      <img class="ph" src="../assets/img/portraits/crouch.webp" alt="" style="object-position:50% 20%">
+      <video muted loop playsinline autoplay preload="auto" poster="../assets/img/portraits/crouch.webp"><source src="../assets/video/home-ambassador.mp4" type="video/mp4"></video>
+      <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
+      <div class="pc">
+        <span class="no">01</span>
+        <h2><span class="en">Ambassador</span><span class="es">Embajador</span></h2>
+        <p><span class="en">The face and voice for products that fit his everyday life.</span><span class="es">La cara y la voz de productos que encajan con su vida diaria.</span></p>
+        <a class="more" href="#ambassador"><span class="en">Explore</span><span class="es">Explorar</span> →</a>
+      </div>
+    </article>
+    <article class="panel" data-go="sessions">
+      <img class="ph" src="../assets/img/frames/park-trio-4x3.webp" alt="" style="object-position:50% 50%">
+      <video muted loop playsinline autoplay preload="auto" poster="../assets/img/frames/park-trio-4x3.webp"><source src="../assets/video/home-sessions.mp4" type="video/mp4"></video>
+      <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
+      <div class="pc">
+        <span class="no">02</span>
+        <h2>Live Sessions</h2>
+        <p><span class="en">Live music filmed with no audience. Your gear on screen, in cinematic quality.</span><span class="es">Música en vivo grabada sin público. Tus equipos en pantalla, con calidad de cine.</span></p>
+        <a class="more" href="#sessions"><span class="en">Explore</span><span class="es">Explorar</span> →</a>
+      </div>
+    </article>
+    <article class="panel" data-go="cabana">
+      <img class="ph" src="../assets/img/events/new-wide.webp" alt="" style="object-position:50% 50%">
+      <video muted loop playsinline autoplay preload="auto" poster="../assets/img/events/new-wide.webp"><source src="../assets/video/home-cabana.mp4" type="video/mp4"></video>
+      <button class="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg><span class="off"><span class="en">Tap for sound</span><span class="es">Toca para sonido</span></span><span class="on"><span class="en">Sound on</span><span class="es">Con sonido</span></span></button>
+      <div class="pc">
+        <span class="no">03</span>
+        <h2>La Cabaña</h2>
+        <p><span class="en">A concert where the audience takes an active part.</span><span class="es">Un concierto donde el público participa activamente.</span></p>
+        <a class="more" href="#cabana"><span class="en">Explore</span><span class="es">Explorar</span> →</a>
+      </div>
+    </article>
+  </div>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid">
+      <figure class="rise"><img src="../assets/img/portraits/white-shirt-wall.webp" alt="Zandú" loading="lazy" style="object-position:50% 30%"></figure>
+      <div class="rise">
+        <span class="k"><span class="en">Who is Zandú</span><span class="es">Quién es Zandú</span></span>
+        <h2><span class="en">An artist and a music executive, building a <em>stage</em>.</span><span class="es">Un artista y ejecutivo musical, construyendo un <em>escenario</em>.</span></h2>
+        <p class="lede"><span class="en">Born in a small town in the Venezuelan Andes, Zandú is an independent Latin artist and music executive based in Miami. He writes in Spanish across indie pop, folk, alternative and urban sounds, with honest lyrics about his own stories.</span><span class="es">Nacido en un pequeño pueblo de los Andes venezolanos, Zandú es un artista latino independiente y ejecutivo musical radicado en Miami. Escribe en español entre indie pop, folk, alternativo y sonidos urbanos, con letras honestas sobre sus propias historias.</span></p>
+        <p class="lede"><span class="en">The first Latin artist to give a conference and present his music at Harvard's Latino Alumni Conference, in 2025 and again in 2026. Part of his music is studied at the School of Psychology of Universidad Metropolitana in Venezuela.</span><span class="es">El primer artista latino en dar una conferencia y presentar su música en la Latino Alumni Conference de Harvard, en 2025 y de nuevo en 2026. Parte de su música se estudia en la Escuela de Psicología de la Universidad Metropolitana, en Venezuela.</span></p>
+      </div>
+    </div>
+    <div class="stats rise">
+      <div><b>400K+</b><span><span class="en">followers across his platforms</span><span class="es">seguidores en sus plataformas</span></span></div>
+      <div><b>7.8M+</b><span><span class="en">YouTube views</span><span class="es">vistas en YouTube</span></span></div>
+      <div><b>40</b><span><span class="en">Live Sessions published, a new one every two weeks</span><span class="es">Live Sessions publicadas, una nueva cada dos semanas</span></span></div>
+      <div><b>16</b><span><span class="en">songs and 16 official videos in the album La Cabaña, mid-March 2027</span><span class="es">canciones y 16 videos oficiales en el álbum La Cabaña, mediados de marzo de 2027</span></span></div>
+    </div>
+    <div class="where rise">
+      <span class="k"><span class="en">Present at</span><span class="es">Ha estado en</span></span>
+      <img src="../assets/logos/epk/harvard.png" alt="Harvard" loading="lazy">
+      <img src="../assets/logos/epk/latin-grammy-2023.png" alt="Latin GRAMMY 2023 Sevilla" loading="lazy">
+      <img src="../assets/logos/epk/billboard-lmw.png" alt="Billboard Latin Music Week Miami" loading="lazy">
+      <img src="../assets/logos/epk/full-sail.png" alt="Full Sail University" loading="lazy">
+      <img src="../assets/logos/epk/bime.png" alt="BIME" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- AMBASSADOR -->
+<section class="path alt" id="ambassador">
+  <div class="wrap">
+    <div class="head">
+      <div class="rise">
+        <span class="k">01 · <span class="en">Ambassador</span><span class="es">Embajador</span></span>
+        <h2><span class="en">The face behind the <em>product</em>.</span><span class="es">La cara detrás del <em>producto</em>.</span></h2>
+        <p class="lede"><span class="en">For any kind of brand, Zandú brings real use, honest storytelling and an audience built around his music, not around ads.</span><span class="es">Para cualquier tipo de marca, Zandú aporta uso real, una narrativa honesta y una audiencia construida alrededor de su música, no de anuncios.</span></p>
+        <div class="actions"><a class="btn solid" href="#contact" data-subject="Ambassador"><span class="en">Propose a collaboration</span><span class="es">Proponer una colaboración</span></a></div>
+      </div>
+      <figure class="rise"><img src="../assets/img/portraits/smile-tee.webp" alt="Zandú portrait" loading="lazy" style="object-position:50% 25%"></figure>
+    </div>
+    <div class="strip">
+      <figure class="rise"><img src="../assets/img/brands/brand-blackstar.webp" alt="Zandú smiling next to an acoustic amplifier" loading="lazy"></figure>
+      <figure class="rise"><img src="../assets/img/brands/brand-audeze.webp" alt="Zandú wearing studio headphones" loading="lazy"></figure>
+      <figure class="rise"><img src="../assets/img/brands/brand-robkoo-02.webp" alt="Zandú playing a wind instrument" loading="lazy"></figure>
+      <figure class="rise"><img src="../assets/img/brands/brand-shubb-01.webp" alt="Zandú playing acoustic guitar" loading="lazy"></figure>
+    </div>
+    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
+    <ol class="lv">
+      <li class="rise"><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p><span class="en">A single piece of content with your product, in Zandú's own voice.</span><span class="es">Un contenido puntual con tu producto, con la voz de Zandú.</span></p></li>
+      <li class="rise"><span class="n">02</span><h4><span class="en">Photos and structured content</span><span class="es">Fotos y contenido estructurado</span></h4><p><span class="en">Photos and planned, thoughtful content produced by Mun Records, his production company.</span><span class="es">Fotos y contenido planeado y pensado, producido por Mun Records, su productora.</span></p></li>
+      <li class="rise"><span class="n">03</span><h4><span class="en">Brand ambassador</span><span class="es">Embajador de marca</span></h4><p><span class="en">Everything above, plus Zandú as the ambassador of your brand under an exclusivity agreement.</span><span class="es">Todo lo anterior, y Zandú como embajador de tu marca bajo un contrato de exclusividad.</span></p></li>
+    </ol>
+    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+  </div>
+</section>
+
+<!-- LIVE SESSIONS -->
+<section class="path" id="sessions">
+  <div class="wrap">
+    <div class="head">
+      <div class="rise">
+        <span class="k">02 · Live Sessions</span>
+        <h2><span class="en">Music filmed <em>up close</em>.</span><span class="es">Música grabada <em>de cerca</em>.</span></h2>
+        <p class="lede"><span class="en">Zandú Live Sessions is a video series that can happen anywhere, in any format, with any guest playing live and with no audience. They are alternative versions of songs from Zandú's repertoire. The instruments and gear of the collaborating brands are part of the scene.</span><span class="es">Zandú Live Sessions es una serie de videos que puede ocurrir en cualquier lugar, en cualquier formato, con cualquier invitado tocando en vivo y sin público. Son versiones alternativas de canciones del repertorio de Zandú. Los instrumentos y equipos de las marcas que colaboran son parte de la escena.</span></p>
+        <ul class="facts">
+          <li><span class="en">40 sessions published, a new one every two weeks</span><span class="es">40 sessions publicadas, una nueva cada dos semanas</span></li>
+          <li><span class="en">A different space and artists each time</span><span class="es">Un espacio y artistas distintos cada vez</span></li>
+          <li><span class="en">The two most watched on TikTok: 1.6M and 1.4M views</span><span class="es">Las dos más vistas en TikTok: 1.6M y 1.4M de vistas</span></li>
+        </ul>
+        <div class="actions"><a class="btn solid" href="#contact" data-subject="Live Sessions"><span class="en">Bring your brand</span><span class="es">Suma tu marca</span></a></div>
+      </div>
+      <figure class="rise"><img src="../assets/img/frames/park-trio-4x3.webp" alt="Zandú and two musicians playing together in the park during a Live Session" loading="lazy" style="aspect-ratio:4/5;object-position:46% 50%"></figure>
+    </div>
+    <a class="big rise" href="https://www.youtube.com/playlist?list=PLMytV-TI3jJoM_qK55KLDUGwfHoThTBfU" target="_blank" rel="noopener" aria-label="Watch the Live Sessions playlist on YouTube">
+      <img src="../assets/img/frames/park-wide.webp" alt="" loading="lazy">
+      <span class="play"><span><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><span class="en">Watch the full playlist</span><span class="es">Ver la playlist completa</span></span></span>
+    </a>
+    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
+    <ol class="lv">
+      <li class="rise"><span class="n">01</span><h4><span class="en">In the scene</span><span class="es">En escena</span></h4><p><span class="en">Your product appears in the scene, with credits at the end.</span><span class="es">Tu producto aparece en escena, con créditos al final.</span></p></li>
+      <li class="rise"><span class="n">02</span><h4><span class="en">In their hands</span><span class="es">En sus manos</span></h4><p><span class="en">Zandú, his musicians and guest artists play your product and create content with it.</span><span class="es">Zandú, sus músicos y artistas invitados tocan tu producto y crean contenido con él.</span></p></li>
+      <li class="rise"><span class="n">03</span><h4><span class="en">Built around your brand</span><span class="es">Construida alrededor de tu marca</span></h4><p><span class="en">A session designed around your brand.</span><span class="es">Una session diseñada alrededor de tu marca.</span></p></li>
+    </ol>
+    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+  </div>
+</section>
+
+<!-- LA CABAÑA -->
+<section class="path alt" id="cabana" style="padding-top:0">
+  <div class="cab-hero">
+    <img class="bg" src="../assets/img/events/last-room-wide.webp" alt="Zandú playing for a full room at the latest La Cabaña concert" loading="lazy" style="object-position:50% 40%">
+    <img class="t" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="head" style="margin-top:clamp(44px,6vw,80px)">
+      <div class="rise">
+        <span class="k">03 · <span class="en">The concert</span><span class="es">El concierto</span></span>
+        <h2><span class="en">A concert that <em>listens</em> back.</span><span class="es">Un concierto que <em>escucha</em> de vuelta.</span></h2>
+        <p class="lede"><span class="en">La Cabaña is the concert where the audience takes an active part. Warm light, close rooms and a public that sings, listens and shapes the night. It grows around the album La Cabaña, arriving mid-March 2027.</span><span class="es">La Cabaña es el concierto donde el público participa activamente. Luz cálida, espacios cercanos y gente que canta, escucha y le da forma a la noche. Crece alrededor del álbum La Cabaña, que llega a mediados de marzo de 2027.</span></p>
+        <ul class="facts">
+          <li><span class="en">Rooms for 100 to 120 guests</span><span class="es">Espacios para 100 a 120 invitados</span></li>
+          <li><span class="en">Always a different place: the cabin travels</span><span class="es">Siempre un lugar distinto: la cabaña viaja</span></li>
+          <li><span class="en">Your brand where the audience actually is</span><span class="es">Tu marca donde realmente está el público</span></li>
+        </ul>
+        <div class="actions"><a class="btn solid" href="#contact" data-subject="La Cabaña"><span class="en">Host or join La Cabaña</span><span class="es">Sé parte de La Cabaña</span></a></div>
+      </div>
+      <figure class="rise"><img src="../assets/img/events/new-sing.webp" alt="Zandú singing with his guitar in the blue light of La Cabaña" loading="lazy" style="aspect-ratio:4/5;object-position:50% 50%"></figure>
+    </div>
+    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
+    <ol class="lv">
+      <li class="rise"><span class="n">01</span><h4><span class="en">Activation</span><span class="es">Activación</span></h4><p><span class="en">An activation at the concert or a one-off piece of content with your product.</span><span class="es">Una activación en el concierto o un contenido puntual con tu producto.</span></p></li>
+      <li class="rise"><span class="n">02</span><h4><span class="en">On camera</span><span class="es">En cámara</span></h4><p><span class="en">Your brand is part of the recording, with credits at the end.</span><span class="es">Tu marca es parte de la grabación, con créditos al final.</span></p></li>
+      <li class="rise"><span class="n">03</span><h4><span class="en">Presented by your brand</span><span class="es">Presentado por tu marca</span></h4><p><span class="en">An exclusive night presented by your brand: presence on camera, logos at the end, photography and one-off brand content.</span><span class="es">Una noche exclusiva presentada por tu marca: presencia en cámara, logos al final, fotografía y contenido puntual de marca.</span></p></li>
+    </ol>
+    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="wrap">
+    <span class="k"><span class="en">The team</span><span class="es">El equipo</span></span>
+    <h2 class="rise"><span class="en">The people <em>behind</em> it.</span><span class="es">Las personas <em>detrás</em>.</span></h2>
+    <div id="depts"></div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<div class="support">
+  <div class="wrap row">
+    <div>
+      <h3><span class="en">Support the project</span><span class="es">Apoya el proyecto</span></h3>
+      <p><span class="en">Not a brand? You can still help the next Live Session and the next La Cabaña happen, with any amount.</span><span class="es">¿No eres una marca? También puedes ayudar a que ocurran la próxima Live Session y la próxima Cabaña, con cualquier monto.</span></p>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/aFafZgfqa1d5aCF5nsasg02" target="_blank" rel="noopener"><span class="en">Give any amount</span><span class="es">Aportar cualquier monto</span></a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="k"><span class="en">Contact</span><span class="es">Contacto</span></span>
+    <h2 class="rise"><span class="en">Let's build something <em>together</em>.</span><span class="es">Construyamos algo <em>juntos</em>.</span></h2>
+    <div class="grid">
+      <div class="rise">
+        <a class="btn solid" id="mailBtn" href="mailto:contactomuncompany@gmail.com?subject=Collaboration%20with%20Zand%C3%BA"><span class="en">Write us an email</span><span class="es">Escríbenos un correo</span></a>
+      </div>
+      <dl class="rise">
+        <div><dt><span class="en">Call or text</span><span class="es">Llama o escribe</span></dt><dd>María Sánchez, Project Manager<br><a href="tel:+17864427899">+1 786-442-7899</a></dd></div>
+        <div><dt><span class="en">Address</span><span class="es">Dirección</span></dt><dd>Mun Records LLC<br>1046 NW 87th Ave, Apt 108<br>Miami, FL 33172, USA</dd></div>
+        <div><dt><span class="en">Follow</span><span class="es">Síguelo</span></dt><dd class="socials">
+          <a href="https://www.instagram.com/zanduofficial" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@zanduofficial" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@zanduofficial" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://open.spotify.com/artist/1xzMxvoJMstSvMLv14NuI8" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.facebook.com/people/ZAND%C3%9A/100050691240190" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://spozz.club/artist/zanduofficial/" target="_blank" rel="noopener">SPOZZ</a>
+        </dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="row"><span>© 2026 Mun Records LLC · Miami, FL</span><img src="../assets/logos/mun-records-white.png" alt="Mun Records"></div></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* language */
+  var stored=''; try{stored=localStorage.getItem('zlang')||''}catch(e){}
+  var q=(location.search.match(/[?&]lang=(en|es)/)||[])[1];
+  function setLang(l){root.setAttribute('data-lang',l);root.lang=l;try{localStorage.setItem('zlang',l)}catch(e){}
+    var m=document.getElementById('mailBtn'); if(m) m.href='mailto:contactomuncompany@gmail.com?subject='+encodeURIComponent(l==='es'?'Colaboración con Zandú':'Collaboration with Zandú');}
+  setLang(q||stored||'en');
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set'))})});
+
+  /* header */
+  var hd=document.getElementById('top');
+  function sc(){hd.classList.toggle('solid',window.scrollY>40)}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+
+  /* reveal */
+  var rs=document.querySelectorAll('.rise');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rs.forEach(function(r){io.observe(r)});
+  } else rs.forEach(function(r){r.classList.add('in')});
+
+  /* hero background video: when the file exists, put its path here (e.g. 'assets/video/hero.mp4'). Empty = photo only. */
+  var HERO_VIDEO='';
+  if(HERO_VIDEO){var hv=document.createElement('video');hv.muted=true;hv.loop=true;hv.playsInline=true;hv.autoplay=true;hv.setAttribute('playsinline','');hv.preload='auto';hv.src='../'+HERO_VIDEO;hv.addEventListener('playing',function(){hv.style.opacity=1},{once:true});hv.style.opacity=0;hv.style.transition='opacity .8s';document.getElementById('hbg').appendChild(hv);hv.play&&hv.play().catch(function(){});}
+  /* logo writes itself once it is decoded and the first video is playing */
+  var zl=document.getElementById('zl'), zi=document.getElementById('zlImg'), started=false;
+  function writeLogo(){if(started)return;started=true;zl.classList.add('go')}
+  var ready=zi.decode?zi.decode().catch(function(){}):Promise.resolve();
+  var firstVid=new Promise(function(r){var v=document.querySelector('.panel video');if(!v)return r();if(!v.paused&&v.currentTime>0)return r();v.addEventListener('playing',function(){r()},{once:true})});
+  Promise.all([ready,Promise.race([firstVid,new Promise(function(r){setTimeout(r,2500)})])]).then(function(){setTimeout(writeLogo,250)});
+  setTimeout(writeLogo,5000);
+
+  /* panels: muted loop; tap = sound on/off; link or Explore goes to the section */
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setSound(p,on){var v=p.querySelector('video');if(!v)return;
+    panels.forEach(function(o){var ov=o.querySelector('video');if(o!==p&&ov){ov.muted=true;o.classList.remove('sound')}});
+    if(on){if(!p._heard){try{v.currentTime=0}catch(e){}p._heard=true}v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;p.classList.remove('sound')});p.classList.add('sound')}
+    else{v.muted=true;p.classList.remove('sound')}}
+  panels.forEach(function(p){
+    var v=p.querySelector('video'), ph=p.querySelector('.ph');
+    if(reduce&&v){v.removeAttribute('autoplay');v.pause()}
+    if(v){
+      var shown=function(){p.classList.add('playing');if(ph)ph.style.visibility='hidden'};
+      v.addEventListener('playing',shown,{once:true});
+      v.addEventListener('error',function(){v.style.display='none'});
+    }
+    p.addEventListener('click',function(e){
+      if(e.target.closest('a.more'))return;
+      setSound(p,!p.classList.contains('sound'));
+      if(e.detail>0){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(x){}}
+    });
+    if('IntersectionObserver' in window&&v&&!reduce){
+      new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else{v.pause()}})},{threshold:.25}).observe(p);
+    }
+  });
+
+  /* team, by department (order = hierarchy of the project) */
+  var P={zandu:["Zandú","zanduofficial","Artist & project lead","Artista y líder del proyecto","zandu"],maria:["María Sánchez","snvalentina","Project Manager","Project Manager","maria-sanchez"],jorge:["Jorge Castillejos","jorgecastillejos","Director","Director","jorge-castillejos"],miguel:["Miguel González","migueleduardogz","Director / Filmmaker / Editor","Director / Filmmaker / Editor","miguel-gonzalez"],daniel:["Daniel Bolaños","isdanb_","Filmmaker / Director","Filmmaker / Director","daniel-bolanos"],regina:["Regina Amezcua","reginaameduuu","Assistant director","Directora asistente","regina-amezcua"],kenny:["Kenny Montoya","kennyveles","Co-creative director","Codirector creativo","kenny-montoya"],luis:["Luis Ramírez","luisramirz_","Music producer & sound editor","Productor musical y editor de sonido","luis-ramirez"],gabriel:["Gabriel Pérez","yiyidejalacaer","Music producer","Productor musical","gabriel-perez"],isabella:["Isabella Cantón","isabellamcanton","Stylist","Estilista","isabella-canton"],carlos:["Carlos Duque","carlosduquess","Production assistant","Asistente de producción","carlos-duque"],isabel:["Isabel Lunar","isabellunar_","Production assistant","Asistente de producción","isabel-lunar"]};
+  var D=[["Project","Proyecto","Artist and management","Artista y gestión",["zandu","maria"]],["Direction","Dirección","Direction, assistance and editing","Dirección, asistencia y edición",["jorge","miguel","daniel","regina"]],["Creative direction","Dirección creativa","Concept and look","Concepto e imagen",["kenny"]],["Sound","Sonido","Music production and sound","Producción musical y sonido",["luis","gabriel"]],["Styling","Estilismo","Wardrobe and image","Vestuario e imagen",["isabella"]],["Production","Producción","On-set support","Apoyo en set",["carlos","isabel"]]];
+  document.getElementById('depts').innerHTML=D.map(function(d){
+    var people=d[4].map(function(k){var p=P[k];return '<figure class="rise"><img src="../assets/img/team/'+p[4]+'.webp" alt="'+p[0]+'" loading="lazy"><b>'+p[0]+'</b><span><span class="en">'+p[2]+'</span><span class="es">'+p[3]+'</span></span><a href="https://www.instagram.com/'+p[1]+'/" target="_blank" rel="noopener">@'+p[1]+'</a></figure>';}).join('');
+    return '<div class="dept"><h3><span class="en">'+d[0]+'</span><span class="es">'+d[1]+'</span><small><span class="en">'+d[2]+'</span><span class="es">'+d[3]+'</span></small></h3><div class="pgrid">'+people+'</div></div>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('#depts .rise'),function(r){if('IntersectionObserver' in window){io.observe(r)}else r.classList.add('in')});
+})();
+</script>
+</body>
+</html>
