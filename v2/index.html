@@ -9,13 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work with Zandú">
 <meta property="og:description" content="Ambassador, Live Sessions and La Cabaña: three ways to be part of the project.">
-<meta property="og:image" content="https://munrecords.github.io/zandu/assets/img/og2.jpg">
+<meta property="og:image" content="https://munrecords.github.io/zandu/assets/img/og3.jpg">
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;src:url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Urbanist';font-weight:500;src:url(../assets/fonts/urbanist-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Urbanist';font-weight:600;src:url(../assets/fonts/urbanist-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Urbanist';font-weight:700;src:url(../assets/fonts/urbanist-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Montserrat';font-weight:400;src:url(../assets/fonts/montserrat-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Montserrat';font-weight:500;src:url(../assets/fonts/montserrat-latin-500-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Montserrat';font-weight:600;src:url(../assets/fonts/montserrat-latin-600-normal.woff2) format('woff2');font-display:swap}
@@ -23,7 +22,7 @@
 :root{
   --bg:#0e110b; --bg2:#13170f; --ink:#f1ecdc; --ink2:rgba(241,236,220,.68); --ink3:rgba(241,236,220,.42);
   --line:rgba(241,236,220,.14); --sand:#e6d39a; --paper:#efe6d0; --paper-ink:#1b1f16; --paper-ink2:rgba(27,31,22,.7);
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --serif:'Urbanist','Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   --pad:clamp(20px,5vw,72px); --max:1280px;
 }
@@ -38,9 +37,9 @@ html[data-lang="es"] .en{display:none!important}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
 section{padding-block:clamp(84px,11vw,160px)}
 .k{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
-h2{font-size:clamp(46px,7vw,104px)}
-h2 em,h1 em{font-style:italic}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,80px)}
+h2 em,h1 em{font-style:normal;color:var(--sand)}
 .lede{font-size:clamp(16px,1.35vw,18.5px);line-height:1.75;color:var(--ink2);max-width:52ch}
 .btn{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:17px 28px;border:1px solid var(--ink);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:var(--ink);color:var(--bg)}
@@ -74,7 +73,7 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.62) 0,rgba(8,10,6,0) 24%,rgba(8,10,6,0) 38%,rgba(8,10,6,.55) 66%,rgba(8,10,6,.94) 100%)}
 .hero .wrap{max-width:none}
 .hero .k{display:block;margin-bottom:clamp(16px,2.4vw,30px);color:var(--ink)}
-.hero h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.1em .32em;font-size:clamp(50px,8.2vw,132px);line-height:.92;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.1em .32em;font-size:clamp(44px,7vw,112px);line-height:.98;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .zl{display:inline-block;width:clamp(240px,34vw,520px);line-height:0;margin-bottom:.04em}
 .zl img{width:100%;height:auto;-webkit-mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);mask-image:linear-gradient(100deg,#000 0,#000 31%,transparent 66%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .zl.go img{animation:zWrite 3.8s cubic-bezier(.37,0,.4,1) both}
@@ -111,7 +110,7 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .about .lede+.lede{margin-top:18px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line)}
 .stats div{padding:28px 24px 0 0}
-.stats b{display:block;font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.2vw,78px);line-height:1;letter-spacing:-.01em}
+.stats b{display:block;font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.03em}
 .stats span{display:block;margin-top:12px;font-size:13.5px;color:var(--ink2);max-width:24ch;line-height:1.55}
 .where{margin-top:clamp(56px,7vw,90px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 44px}
 .where .k{color:var(--ink3);margin-right:6px}
@@ -122,8 +121,9 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .hl figure>img:not(.lg){width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .hl li:hover figure>img:not(.lg){transform:scale(1.04)}
 .hl figure::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(0deg,rgba(8,10,6,.7),rgba(8,10,6,0));pointer-events:none}
+.hl .lg.col{filter:none;opacity:1;background:#f1ecdc;border-radius:50%;padding:7px;height:50px;width:50px!important;max-width:none}
 .hl .lg{position:absolute;z-index:2;left:18px;bottom:16px;height:30px;width:auto!important;aspect-ratio:auto!important;max-width:46%;object-fit:contain!important;filter:brightness(0) invert(1);opacity:.92}
-.hl h3{font-size:clamp(28px,2.5vw,36px);line-height:1.05;font-weight:500;margin-bottom:10px}
+.hl h3{font-size:clamp(22px,1.9vw,27px);line-height:1.12;font-weight:600;margin-bottom:10px}
 .hl p{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:40ch}
 .hl .link{display:inline-block;margin-top:16px}
 .hl .yt{display:block;text-decoration:none}
@@ -142,17 +142,18 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(40px,5vw,72px)}
 .strip img{width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .strip figure{overflow:hidden;position:relative;outline:none}
-.strip figcaption{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:46px 16px 20px;background:linear-gradient(0deg,rgba(8,10,6,.82),rgba(8,10,6,0));opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.strip figcaption{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:90px 18px 26px;background:linear-gradient(0deg,rgba(8,10,6,.9),rgba(8,10,6,.55) 55%,rgba(8,10,6,0));opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
 .strip figure:hover figcaption,.strip figure:focus figcaption{opacity:1;transform:none}
-.strip figcaption .lz{height:19px;width:auto}
-.strip figcaption i{width:1px;height:18px;background:rgba(241,236,220,.5)}
-.strip figcaption .lb{height:auto;width:auto;max-height:20px;max-width:46%;object-fit:contain}
+.strip figcaption img{aspect-ratio:auto!important;object-fit:contain!important;transform:none!important;transition:none!important}
+.strip figcaption .lz{height:30px;width:auto!important;max-width:60%}
+.strip figcaption i{width:34px;height:1px;background:rgba(241,236,220,.55)}
+.strip figcaption .lb{height:auto;width:78%!important;max-width:240px;max-height:58px}
 @media (hover:none){.strip figcaption{opacity:1;transform:none}}
 .strip figure:hover img{transform:scale(1.04)}
 .lv{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
 .lv li{border-top:1px solid var(--line);padding-top:26px}
 .lv .n{display:block;font-weight:600;font-size:11.5px;letter-spacing:.22em;color:var(--sand);margin-bottom:18px}
-.lv h4{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.05;margin-bottom:12px;font-weight:500}
+.lv h4{font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.1;margin-bottom:12px;font-weight:600;letter-spacing:-.025em}
 .lv p{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:36ch}
 .lv-title{margin-top:clamp(56px,7vw,100px)}
 .lv-title+.lv{margin-top:26px}
@@ -168,7 +169,7 @@ html[data-lang="en"] .lang [data-set="en"],html[data-lang="es"] .lang [data-set=
 .big .play svg{width:12px;height:12px;fill:currentColor}
 .cab-hero{position:relative}
 .cab-hero img.bg{width:100%;height:clamp(440px,78vh,820px);object-fit:cover}
-.cab-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.3),rgba(8,10,6,.1) 40%,rgba(14,17,11,1))}
+.cab-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.12),rgba(8,10,6,0) 45%,rgba(14,17,11,1))}
 .cab-hero .t{position:absolute;z-index:2;left:50%;bottom:clamp(30px,6vw,80px);transform:translateX(-50%);width:min(560px,70vw)}
 .cab-hero .t.ls{width:min(420px,56vw)}
 
@@ -324,12 +325,12 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
     </div>
     <div class="k lv-title rise"><span class="en">Highlights</span><span class="es">Momentos clave</span></div>
     <ul class="hl">
-      <li class="rise"><figure><img src="../assets/img/hq/hl-harvard.webp" alt="Zandú speaking at Harvard's Latino Alumni Conference" loading="lazy"><img class="lg" src="../assets/logos/epk/harvard.png" alt="Harvard"></figure><h3><span class="en">Zandú at Harvard</span><span class="es">Zandú en Harvard</span></h3><p><span class="en">Invited to the Latino Alumni Conference in 2025 and again in 2026, the first Latin artist to give a conference and present his music there.</span><span class="es">Invitado a la Latino Alumni Conference en 2025 y de nuevo en 2026, el primer artista latino en dar una conferencia y presentar su música allí.</span></p></li>
+      <li class="rise"><figure><img src="../assets/img/hq/hl-harvard.webp" alt="Zandú speaking at Harvard's Latino Alumni Conference" loading="lazy"><img class="lg col" src="../assets/logos/epk/harvard.png" alt="Harvard"></figure><h3><span class="en">Zandú at Harvard</span><span class="es">Zandú en Harvard</span></h3><p><span class="en">Invited to the Latino Alumni Conference in 2025 and again in 2026, the first Latin artist to give a conference and present his music there.</span><span class="es">Invitado a la Latino Alumni Conference en 2025 y de nuevo en 2026, el primer artista latino en dar una conferencia y presentar su música allí.</span></p></li>
       <li class="rise"><a class="yt" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><figure><img class="yti" data-yt="mwHe09rPaTk" src="../assets/img/unimet/video.webp" alt="Exhala, analyzed with Pura Zavarce at Universidad Metropolitana" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">His music, studied in psychology</span><span class="es">Su música, motivo de estudio psicológico</span></h3><p><span class="en">Part of his music is studied at the School of Psychology of Universidad Metropolitana, in Venezuela. His lyrics invite you to look inward.</span><span class="es">Parte de su música se estudia en la Escuela de Psicología de la Universidad Metropolitana, en Venezuela. Sus letras invitan a mirar hacia adentro.</span></p><a class="link" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><span class="en">Watch “Exhala” analyzed</span><span class="es">Ver “Exhala” analizada</span></a></li>
-      <li class="rise"><a class="yt" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><figure><img class="yti" data-yt="cArtfLRaY_g" src="../assets/img/cosaloca.webp" alt="Qué cosa tan loca" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">Viral during the pandemic</span><span class="es">Viral en pandemia</span></h3><p><span class="en">“Qué cosa tan loca” was covered by CNN and Telemundo and went viral in countries as far as Bangladesh, taking his career international.</span><span class="es">“Qué cosa tan loca” fue cubierta por CNN y Telemundo y se hizo viral en países tan lejanos como Bangladesh, y llevó su carrera al plano internacional.</span></p><a class="link" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><span class="en">Watch “Qué cosa tan loca”</span><span class="es">Ver “Qué cosa tan loca”</span></a></li>
+      <li class="rise"><a class="yt" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><figure><img src="../assets/img/hq/hl-cosaloca.webp" alt="Zandú playing his acrylic guitar on a balcony, from the video Qué cosa tan loca" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">Viral during the pandemic</span><span class="es">Viral en pandemia</span></h3><p><span class="en">“Qué cosa tan loca” was covered by CNN and Telemundo and went viral in countries as far as Bangladesh, taking his career international.</span><span class="es">“Qué cosa tan loca” fue cubierta por CNN y Telemundo y se hizo viral en países tan lejanos como Bangladesh, y llevó su carrera al plano internacional.</span></p><a class="link" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><span class="en">Watch “Qué cosa tan loca”</span><span class="es">Ver “Qué cosa tan loca”</span></a></li>
       <li class="rise"><figure><img src="../assets/img/hq/hl-teresa.webp" alt="Zandú on stage at Teatro Teresa Carreño" loading="lazy"></figure><h3>Teatro Teresa Carreño</h3><p><span class="en">Symphonic concert with Felipe Peláez at the most important theater in Venezuela. And an exclusive candlelit concert in Zurich, where the audience asked him to repeat “Esta me la dedico”.</span><span class="es">Concierto sinfónico con Felipe Peláez en el teatro más importante de Venezuela. Y un concierto exclusivo a la luz de las velas en Zúrich, donde el público le pidió repetir “Esta me la dedico”.</span></p></li>
       <li class="rise"><figure><img src="../assets/img/hq/hl-exec.webp" alt="Zandú speaking on an industry panel" loading="lazy"><img class="lg" src="../assets/logos/spozz-white.png" alt="SPOZZ"></figure><h3><span class="en">Music executive</span><span class="es">Ejecutivo musical</span></h3><p><span class="en">Degree in Foreign Trade. Co-founder and Latin America representative of SPOZZ, he advises music projects and connects industry players across Spanish-speaking markets.</span><span class="es">Licenciado en Comercio Exterior. Cofundador y representante para Latinoamérica de SPOZZ, asesora proyectos musicales y conecta a la industria en los mercados de habla hispana.</span></p><a class="link" href="https://spozz.club" target="_blank" rel="noopener">spozz.club</a></li>
-      <li class="rise"><figure><img src="../assets/img/hq/cab-new-sing.webp" alt="Zandú singing in the blue light of La Cabaña" loading="lazy"><img class="lg" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
+      <li class="rise"><figure><img src="../assets/img/hq/hl-cab-flash.webp" alt="Zandú singing while the audience lights up their phone flashlights" loading="lazy"><img class="lg" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
     </ul>
     <div class="stats rise">
       <div><b>400K+</b><span><span class="en">followers across his platforms</span><span class="es">seguidores en sus plataformas</span></span></div>
@@ -378,7 +379,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
 <!-- LIVE SESSIONS -->
 <section class="path" id="sessions" style="padding-top:0">
   <div class="cab-hero">
-    <img class="bg" src="../assets/img/hq/ls-park-wide.webp" alt="Zandú and his musicians recording a Live Session outdoors" loading="lazy" style="object-position:50% 45%">
+    <img class="bg" src="../assets/img/hq/ls-park-vivid.webp" alt="Zandú and his musicians recording a Live Session outdoors" loading="lazy" style="object-position:50% 45%">
     <img class="t ls" src="../assets/logos/ls-logo-white.png" alt="Zandú Live Sessions" loading="lazy">
   </div>
   <div class="wrap">
@@ -409,7 +410,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
 <!-- LA CABAÑA -->
 <section class="path alt" id="cabana" style="padding-top:0">
   <div class="cab-hero">
-    <img class="bg" src="../assets/img/hq/cab-last-room.webp" alt="Zandú playing for a full room at the latest La Cabaña concert" loading="lazy" style="object-position:50% 40%">
+    <img class="bg" src="../assets/img/hq/cab-flash-wide.webp" alt="Zandú playing for a room full of phone flashlights at La Cabaña" loading="lazy" style="object-position:50% 45%">
     <img class="t" src="../assets/logos/cabana-title-cream.png" alt="La Cabaña" loading="lazy">
   </div>
   <div class="wrap">
@@ -425,7 +426,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
         </ul>
         <div class="actions"><a class="btn solid" href="#contact" data-subject="La Cabaña"><span class="en">Host or join La Cabaña</span><span class="es">Sé parte de La Cabaña</span></a></div>
       </div>
-      <figure class="rise"><img src="../assets/img/hq/cab-new-sing.webp" alt="Zandú singing with his guitar in the blue light of La Cabaña" loading="lazy" style="aspect-ratio:4/5;object-position:50% 50%"></figure>
+      <figure class="rise"><img src="../assets/img/hq/cab-audience-4x5.webp" alt="Audience raising their hands during a La Cabaña concert" loading="lazy" style="aspect-ratio:4/5;object-position:50% 40%"></figure>
     </div>
     <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
     <ol class="lv">
