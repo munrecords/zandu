@@ -33,9 +33,9 @@ window.ZANDU_CONFIG = {
      Value = YouTube video ID, or { id: '...', start: 0, end: 0 } to loop only a part (seconds).
      Empty ('') = that ticket keeps its photo. */
   homeVideos: {
-    ambassador: 'rVTroeNTAfY',   /* Zandu x Portland Leather */
-    sessions: 'IWHwTtoilXg',     /* Zandu Live Sessions: Aunque Duela */
-    cabana: 'QDcEc3mPM2I'        /* Zandu Teaser La Cabaña */
+    ambassador: { src: 'assets/video/home-ambassador.mp4' },  /* Zandu x Portland Leather, 30 s clip */
+    sessions: { src: 'assets/video/home-sessions.mp4' },      /* Live Session clip, 30 s */
+    cabana: { src: 'assets/video/home-cabana.mp4' }          /* Teaser La Cabaña, 30 s clip */
   },
 
   /* "Who is Zandú" video (EPK video) */
@@ -92,4 +92,4 @@ window.ZANDU_CONFIG = {
 };
 
 /* loads the home videos script */
-(function(){var s=document.createElement('script');s.src='homevideo.js?v=1';s.async=true;document.head.appendChild(s);})();
+document.write('<script src="homevideo.js?v=2"><\/script>');
