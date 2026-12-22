@@ -68,7 +68,7 @@ window.ZANDU_CONFIG = {
   /* Team. photo: path inside assets/img/team/ (leave '' to show initials over a pencil-hatch placeholder).
      line: one sentence (en/es). Empty line = hidden. */
   team: [
-    { name: 'Zandú', ig: 'zanduofficial', role: { en: 'Artist & music executive', es: 'Artista y ejecutivo musical' }, photo: 'assets/img/team/zandu.webp', line: { en: '', es: '' } },
+    { name: 'Zandú', ig: 'zanduofficial', role: { en: 'Artist & project lead', es: 'Artista y líder del proyecto' }, photo: 'assets/img/team/zandu.webp', line: { en: '', es: '' } },
     { name: 'María Sánchez', ig: 'snvalentina', role: { en: 'Project Manager', es: 'Project Manager' }, photo: 'assets/img/team/maria-sanchez.webp', line: { en: '', es: '' } },
     { name: 'Jorge Castillejos', ig: 'jorgecastillejos', role: { en: 'Director', es: 'Director' }, photo: 'assets/img/team/jorge-castillejos.webp', line: { en: '', es: '' } },
     { name: 'Miguel González', ig: 'migueleduardogz', role: { en: 'Director / Filmmaker / Editor', es: 'Director / Filmmaker / Editor' }, photo: 'assets/img/team/miguel-gonzalez.webp', line: { en: '', es: '' } },
