@@ -313,6 +313,170 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   .rise{opacity:1;transform:none}
   .zl img{-webkit-mask-image:none;mask-image:none}
 }
+
+/* ===== v3: simpler, shorter page ===== */
+section{padding-block:clamp(56px,8vw,130px)}
+h2{font-size:clamp(30px,5.2vw,80px)}
+.hero{padding-top:88px;padding-bottom:clamp(28px,4vw,56px);min-height:clamp(420px,52vh,600px);min-height:clamp(420px,52svh,600px)}
+.hero h1{font-size:clamp(44px,5.8vw,92px)}
+.hero .k{margin-bottom:clamp(12px,1.6vw,20px)}
+.hero .lede{margin-top:clamp(12px,1.6vw,20px)}
+.panel{height:clamp(380px,48vh,560px)}
+.opened .ins-key{display:none}
+.hl,.strip,.trow{scroll-padding-inline:var(--pad)}
+.k.lv-title{margin-top:0}
+
+/* about: compact */
+.about figure img{aspect-ratio:4/5;max-height:560px}
+.hlh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(36px,4.5vw,64px)}
+.hl-nav{display:none;gap:8px}
+.hl-nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;font-size:16px;line-height:1;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.hl-nav button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hl{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;margin:20px calc(var(--pad)*-1) 0;padding:0 var(--pad) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}
+.hl::-webkit-scrollbar{display:none}
+.hl li{flex:0 0 min(74%,270px);scroll-snap-align:start}
+.hl figure{margin-bottom:14px}
+.hl h3{font-size:18px;margin-bottom:6px}
+.hl p{font-size:13px;line-height:1.6}
+.hl .link{margin-top:10px;font-size:11px}
+.stats{margin-top:clamp(36px,5vw,70px)}
+.where{margin-top:clamp(30px,4vw,56px)}
+
+/* levels: one section, three formats */
+.levels{background:var(--bg2);border-top:1px solid var(--line)}
+.levels h2{margin:14px 0 14px}
+.levels>.wrap>.lede{font-size:clamp(14.5px,1.2vw,17px)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(24px,3vw,40px);border-bottom:1px solid var(--line)}
+.tabs button{padding:14px 8px 16px 0;text-align:left;color:var(--ink3);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+.tabs button .no{display:block;font-size:10.5px;letter-spacing:.22em;margin-bottom:5px;color:var(--ink3)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--sand)}
+.tabs button[aria-selected="true"] .no{color:var(--sand)}
+.fmt{display:none;padding-top:clamp(26px,4vw,52px)}
+.fmt.on{display:block;animation:fmtIn .5s ease both}
+@keyframes fmtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fmt-top{display:grid;grid-template-columns:6fr 5fr;gap:clamp(24px,5vw,90px);align-items:center}
+.fmt-logo{display:block;height:auto;width:clamp(150px,16vw,230px);margin-bottom:16px}
+.fmt-logo.ls{width:clamp(170px,19vw,270px)}
+.fmt-logo.cb{width:clamp(160px,17vw,240px)}
+.fmt-h{font-size:clamp(24px,3vw,44px);margin-bottom:14px}
+.fmt-h em{font-style:normal;color:var(--sand)}
+.fmt .lede{font-size:clamp(14.5px,1.2vw,17px);line-height:1.7}
+.fmt-fig img{width:100%;object-fit:cover;aspect-ratio:4/5!important;max-height:480px}
+.fmt .facts{margin-top:20px;gap:10px 30px}
+.fmt .facts li{font-size:13.5px}
+.fmt .head .actions,.fmt .actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.fmt .strip{margin-top:clamp(28px,4vw,52px)}
+.fmt .lv-title{margin-top:clamp(34px,5vw,64px)}
+.fmt .lv{margin-top:20px;gap:clamp(16px,2.4vw,36px)}
+.fmt .lvnote{font-size:13.5px;margin-top:10px}
+.fmt .fine{margin-top:22px;font-size:12.5px}
+
+/* folds (insights, team) */
+.fold-btn{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(20px,3vw,34px);padding:14px 22px;border:1px solid var(--ink3);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.fold-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fold-btn i{width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s;flex:none}
+.fold-btn[aria-expanded="true"] i{transform:rotate(-135deg) translate(-2px,-2px)}
+.fold-btn[aria-expanded="true"] .lb-c{display:none}
+.fold-btn:not([aria-expanded="true"]) .lb-o{display:none}
+.fold{display:none}
+.fold.open{display:block;animation:fmtIn .5s ease both}
+.ins{padding-block:clamp(48px,7vw,100px)}
+.ins h2{margin:12px 0 12px}
+.ins-key{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin-top:clamp(22px,3vw,38px)}
+.ins-key .ins-n b{font-size:clamp(26px,3.4vw,50px)}
+.ins-key .ins-n .t{font-size:12.5px}
+.ins .ins-reach{margin-top:clamp(30px,4vw,52px)}
+.team{padding-block:clamp(48px,7vw,100px)}
+.team h2{margin:12px 0 0}
+.team-btn .stack{display:flex}
+.team-btn .stack img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--bg);margin-left:-9px;filter:grayscale(1)}
+.team-btn .stack img:first-child{margin-left:0}
+.trow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px calc(var(--pad)*-1) 0;padding:4px var(--pad) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trow::-webkit-scrollbar{display:none}
+.tp{flex:0 0 92px;scroll-snap-align:start;text-align:center;text-decoration:none;display:block}
+.tp img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0 auto 10px;filter:grayscale(1) contrast(1.03);transition:filter .5s}
+.tp:hover img,.tp:focus img{filter:none}
+.tp b{display:block;font-weight:600;font-size:12px;line-height:1.25}
+.tp span{display:block;font-size:10.5px;color:var(--ink3);line-height:1.35;margin-top:3px}
+.tp em{display:block;font-style:normal;font-size:10.5px;color:var(--sand);margin-top:3px;word-break:break-all}
+.support{padding-block:clamp(40px,6vw,90px)}
+
+@media (min-width:861px){
+  .hl-nav{display:flex}
+  .hl li{flex:0 0 clamp(260px,24vw,330px)}
+  .trow{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0;gap:32px 26px;margin-top:34px}
+  .tp{flex:0 0 128px}
+  .tp img{width:104px;height:104px}
+  .tp b{font-size:13.5px}.tp span{font-size:12px}.tp em{font-size:11.5px}
+}
+
+@media (max-width:860px){
+  header.top .wrap{height:60px}
+  .hero{min-height:clamp(380px,54svh,500px);padding-top:68px;padding-bottom:26px}
+  .hero .k{font-size:10px;margin-bottom:12px}
+  .hero h1{font-size:clamp(34px,9.6vw,50px)}
+  .zl{width:clamp(180px,50vw,250px)}
+  .hero .lede{font-size:14px;line-height:1.6;margin-top:12px}
+  .hero .scroll{display:none}
+  .panel{height:clamp(240px,64vw,330px)}
+  .pc{left:18px;right:18px;bottom:16px}
+  .pc .no{font-size:10px;margin-bottom:5px}
+  .pc .pzs{width:128px}.pc .lgo.ls{width:150px}.pc .lgo.cb{width:136px}
+  .pc p{font-size:12.5px;margin-top:6px;line-height:1.45;max-width:30ch}
+  .pc .more{margin-top:9px;font-size:10.5px}
+  .snd{top:12px;right:12px;padding:7px 11px 7px 9px;font-size:9.5px}
+  .snd svg{width:13px;height:13px}
+  /* about */
+  .about .grid{gap:22px}
+  .about figure{max-width:none}
+  .about figure img{aspect-ratio:16/10;max-height:none;object-position:50% 24%!important}
+  .about h2{margin:12px 0 14px}
+  .about .lede{font-size:14.5px;line-height:1.7}
+  .about .lede+.lede{margin-top:12px}
+  .stats{grid-template-columns:repeat(3,1fr);margin-top:30px}
+  .stats div{padding:16px 10px 0 0}
+  .stats b{font-size:26px}
+  .stats span{font-size:11px;margin-top:6px;line-height:1.4}
+  .where{gap:12px 20px}
+  .where .k{width:100%;margin:0}
+  .where img{height:21px;max-width:82px}
+  /* levels */
+  .tabs button{font-size:10.5px;letter-spacing:.1em;padding-right:4px}
+  .fmt-top{grid-template-columns:1fr;gap:20px}
+  .fmt-fig{order:-1}
+  .fmt-fig img{aspect-ratio:16/9!important;max-height:none}
+  .fmt-logo{width:140px;margin-bottom:12px}
+  .fmt-logo.ls{width:160px}.fmt-logo.cb{width:150px}
+  .fmt .btn{padding:14px 20px;font-size:11px}
+  .fmt .link{font-size:11px}
+  .fmt .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+  .fmt .strip::-webkit-scrollbar{display:none}
+  .fmt .strip figure{flex:0 0 36%;scroll-snap-align:start}
+  .fmt .strip img{aspect-ratio:3/4}
+  .fmt .strip figcaption{padding:46px 8px 10px;gap:7px}
+  .fmt .strip figcaption .lz{height:13px}
+  .fmt .strip figcaption i{width:18px}
+  .fmt .strip figcaption .lb{max-height:24px}
+  .fmt .lv{gap:0;margin-top:14px}
+  .fmt .lv>li{padding:16px 0 14px}
+  .lv .n{margin-bottom:8px}
+  .lv h4{font-size:20px;margin-bottom:6px}
+  .lv.exp p.tag{font-size:12.5px;min-height:0}
+  .lvnote{font-size:12.5px}
+  .support .row{gap:18px}
+  .support h3{font-size:30px}
+  .support p{font-size:13.5px}
+  .contact .grid{gap:30px}
+  .contact h2{margin:16px 0 26px}
+}
+@media(min-width:861px){
+  .hero h1{font-size:clamp(34px,3.7vw,62px);white-space:nowrap}
+  .hero .zl{width:clamp(150px,15.5vw,262px);margin-left:.12em}
+  .hero .lede{max-width:min(36vw,520px)}
+  .hero .k{max-width:36vw}
+}
+
 </style>
 <noscript><style>.rise{opacity:1;transform:none}.zl img{-webkit-mask-image:none;mask-image:none}</style></noscript>
 </head>
@@ -402,20 +566,20 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
         <p class="lede"><span class="en">The first Latin artist to give a conference and present his music at Harvard's Latino Alumni Conference, in 2025 and again in 2026. Part of his music is studied at the School of Psychology of Universidad Metropolitana in Venezuela.</span><span class="es">El primer artista latino en dar una conferencia y presentar su música en la Latino Alumni Conference de Harvard, en 2025 y de nuevo en 2026. Parte de su música se estudia en la Escuela de Psicología de la Universidad Metropolitana, en Venezuela.</span></p>
       </div>
     </div>
-    <div class="k lv-title rise"><span class="en">Highlights</span><span class="es">Momentos clave</span></div>
-    <ul class="hl">
-      <li class="rise"><figure><img src="assets/img/hq/hl-harvard.webp" alt="Zandú speaking at Harvard's Latino Alumni Conference" loading="lazy"><img class="lg col" src="assets/logos/epk/harvard.png" alt="Harvard"></figure><h3><span class="en">Zandú at Harvard</span><span class="es">Zandú en Harvard</span></h3><p><span class="en">Invited to the Latino Alumni Conference in 2025 and again in 2026, the first Latin artist to give a conference and present his music there.</span><span class="es">Invitado a la Latino Alumni Conference en 2025 y de nuevo en 2026, el primer artista latino en dar una conferencia y presentar su música allí.</span></p><a class="link" href="https://www.instagram.com/p/DPgkm4gDn4a/" target="_blank" rel="noopener"><span class="en">Watch the 2025 talk</span><span class="es">Ver la charla de 2025</span></a></li>
-      <li class="rise"><a class="yt" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><figure><img class="yti" data-yt="mwHe09rPaTk" src="assets/img/unimet/video.webp" alt="Exhala, analyzed with Pura Zavarce at Universidad Metropolitana" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">His music, studied in psychology</span><span class="es">Su música, motivo de estudio psicológico</span></h3><p><span class="en">Part of his music is studied at the School of Psychology of Universidad Metropolitana, in Venezuela. His lyrics invite you to look inward.</span><span class="es">Parte de su música se estudia en la Escuela de Psicología de la Universidad Metropolitana, en Venezuela. Sus letras invitan a mirar hacia adentro.</span></p><a class="link" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><span class="en">Watch “Exhala” analyzed</span><span class="es">Ver “Exhala” analizada</span></a></li>
-      <li class="rise"><a class="yt" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><figure><img src="assets/img/hq/hl-cosaloca.webp" alt="Zandú playing his acrylic guitar on a balcony, from the video Qué cosa tan loca" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">Viral during the pandemic</span><span class="es">Viral en pandemia</span></h3><p><span class="en">“Qué cosa tan loca” was covered by CNN and Telemundo and went viral in countries as far as Bangladesh, taking his career international.</span><span class="es">“Qué cosa tan loca” fue cubierta por CNN y Telemundo y se hizo viral en países tan lejanos como Bangladesh, y llevó su carrera al plano internacional.</span></p><a class="link" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><span class="en">Watch “Qué cosa tan loca”</span><span class="es">Ver “Qué cosa tan loca”</span></a></li>
-      <li class="rise"><figure><img src="assets/img/hq/hl-teresa.webp" alt="Zandú on stage at Teatro Teresa Carreño" loading="lazy"></figure><h3>Teatro Teresa Carreño</h3><p><span class="en">Symphonic concert with Felipe Peláez at the most important theater in Venezuela. And an exclusive candlelit concert in Zurich, where the audience asked him to repeat “Esta me la dedico”.</span><span class="es">Concierto sinfónico con Felipe Peláez en el teatro más importante de Venezuela. Y un concierto exclusivo a la luz de las velas en Zúrich, donde el público le pidió repetir “Esta me la dedico”.</span></p></li>
-      <li class="rise"><figure><img src="assets/img/hq/hl-exec.webp" alt="Zandú speaking on an industry panel" loading="lazy"><img class="lg sp" src="assets/logos/spozz-white.png" alt="SPOZZ"></figure><h3><span class="en">Music executive</span><span class="es">Ejecutivo musical</span></h3><p><span class="en">Degree in Foreign Trade. Co-founder and Latin America representative of SPOZZ, he advises music projects and connects industry players across Spanish-speaking markets.</span><span class="es">Licenciado en Comercio Exterior. Cofundador y representante para Latinoamérica de SPOZZ, asesora proyectos musicales y conecta a la industria en los mercados de habla hispana.</span></p><a class="link" href="https://spozz.club" target="_blank" rel="noopener">spozz.club</a></li>
-      <li class="rise cover"><figure><img src="assets/img/hq/hl-album-cover.webp" alt="Album cover art for La Cabaña: an ink drawing of a cabin among pine trees" loading="lazy"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
-    </ul>
     <div class="stats rise">
       <div><b>400K+</b><span><span class="en">followers across his platforms</span><span class="es">seguidores en sus plataformas</span></span></div>
       <div><b>7.8M+</b><span><span class="en">YouTube views</span><span class="es">vistas en YouTube</span></span></div>
-      <div><b>16</b><span><span class="en">songs and 16 official videos in the album La Cabaña, mid-March 2027</span><span class="es">canciones y 16 videos oficiales en el álbum La Cabaña, mediados de marzo de 2027</span></span></div>
+      <div><b>16</b><span><span class="en">songs and 16 videos in the album La Cabaña, mid-March 2027</span><span class="es">canciones y 16 videos en el álbum La Cabaña, mediados de marzo de 2027</span></span></div>
     </div>
+    <div class="hlh"><div class="k lv-title"><span class="en">Highlights</span><span class="es">Momentos clave</span></div><div class="hl-nav" aria-hidden="true"><button type="button" data-d="-1" aria-label="Previous">&#8592;</button><button type="button" data-d="1" aria-label="Next">&#8594;</button></div></div>
+    <ul class="hl" id="hl">
+      <li class=""><figure><img src="assets/img/hq/hl-harvard.webp" alt="Zandú speaking at Harvard's Latino Alumni Conference" loading="lazy"><img class="lg col" src="assets/logos/epk/harvard.png" alt="Harvard"></figure><h3><span class="en">Zandú at Harvard</span><span class="es">Zandú en Harvard</span></h3><p><span class="en">Invited to the Latino Alumni Conference in 2025 and again in 2026, the first Latin artist to give a conference and present his music there.</span><span class="es">Invitado a la Latino Alumni Conference en 2025 y de nuevo en 2026, el primer artista latino en dar una conferencia y presentar su música allí.</span></p><a class="link" href="https://www.instagram.com/p/DPgkm4gDn4a/" target="_blank" rel="noopener"><span class="en">Watch the 2025 talk</span><span class="es">Ver la charla de 2025</span></a></li>
+      <li class=""><a class="yt" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><figure><img class="yti" data-yt="mwHe09rPaTk" src="assets/img/unimet/video.webp" alt="Exhala, analyzed with Pura Zavarce at Universidad Metropolitana" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">His music, studied in psychology</span><span class="es">Su música, motivo de estudio psicológico</span></h3><p><span class="en">Part of his music is studied at the School of Psychology of Universidad Metropolitana, in Venezuela. His lyrics invite you to look inward.</span><span class="es">Parte de su música se estudia en la Escuela de Psicología de la Universidad Metropolitana, en Venezuela. Sus letras invitan a mirar hacia adentro.</span></p><a class="link" href="https://youtu.be/mwHe09rPaTk" target="_blank" rel="noopener"><span class="en">Watch “Exhala” analyzed</span><span class="es">Ver “Exhala” analizada</span></a></li>
+      <li class=""><a class="yt" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><figure><img src="assets/img/hq/hl-cosaloca.webp" alt="Zandú playing his acrylic guitar on a balcony, from the video Qué cosa tan loca" loading="lazy"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span></figure></a><h3><span class="en">Viral during the pandemic</span><span class="es">Viral en pandemia</span></h3><p><span class="en">“Qué cosa tan loca” was covered by CNN and Telemundo and went viral in countries as far as Bangladesh, taking his career international.</span><span class="es">“Qué cosa tan loca” fue cubierta por CNN y Telemundo y se hizo viral en países tan lejanos como Bangladesh, y llevó su carrera al plano internacional.</span></p><a class="link" href="https://youtu.be/cArtfLRaY_g" target="_blank" rel="noopener"><span class="en">Watch “Qué cosa tan loca”</span><span class="es">Ver “Qué cosa tan loca”</span></a></li>
+      <li class=""><figure><img src="assets/img/hq/hl-teresa.webp" alt="Zandú on stage at Teatro Teresa Carreño" loading="lazy"></figure><h3>Teatro Teresa Carreño</h3><p><span class="en">Symphonic concert with Felipe Peláez at the most important theater in Venezuela. And an exclusive candlelit concert in Zurich, where the audience asked him to repeat “Esta me la dedico”.</span><span class="es">Concierto sinfónico con Felipe Peláez en el teatro más importante de Venezuela. Y un concierto exclusivo a la luz de las velas en Zúrich, donde el público le pidió repetir “Esta me la dedico”.</span></p></li>
+      <li class=""><figure><img src="assets/img/hq/hl-exec.webp" alt="Zandú speaking on an industry panel" loading="lazy"><img class="lg sp" src="assets/logos/spozz-white.png" alt="SPOZZ"></figure><h3><span class="en">Music executive</span><span class="es">Ejecutivo musical</span></h3><p><span class="en">Degree in Foreign Trade. Co-founder and Latin America representative of SPOZZ, he advises music projects and connects industry players across Spanish-speaking markets.</span><span class="es">Licenciado en Comercio Exterior. Cofundador y representante para Latinoamérica de SPOZZ, asesora proyectos musicales y conecta a la industria en los mercados de habla hispana.</span></p><a class="link" href="https://spozz.club" target="_blank" rel="noopener">spozz.club</a></li>
+      <li class="cover"><figure><img src="assets/img/hq/hl-album-cover.webp" alt="Album cover art for La Cabaña: an ink drawing of a cabin among pine trees" loading="lazy"></figure><h3><span class="en">What's next: the album La Cabaña</span><span class="es">Lo que viene: el álbum La Cabaña</span></h3><p><span class="en">16 songs and 16 official videos arriving mid-March 2027. It is not a physical place, it is an inner space we all have: refuge, process and transformation.</span><span class="es">16 canciones y 16 videos oficiales que llegan a mediados de marzo de 2027. No es un lugar físico, es un espacio interior que todos tenemos: refugio, proceso y transformación.</span></p></li>
+    </ul>
     <div class="where rise">
       <span class="k"><span class="en">Present at</span><span class="es">Ha estado en</span></span>
       <img src="assets/logos/epk/harvard.png" alt="Harvard" loading="lazy">
@@ -427,96 +591,88 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   </div>
 </section>
 
-<!-- AMBASSADOR -->
-<section class="path alt" id="ambassador">
+<!-- LEVELS (one section for the three formats) -->
+<section class="levels" id="levels">
   <div class="wrap">
-    <div class="head">
-      <div class="rise">
-        <span class="k">01 · <span class="en">Ambassador</span><span class="es">Embajador</span></span>
-        <h2><span class="en">The face behind the <em>product</em>.</span><span class="es">La cara detrás del <em>producto</em>.</span></h2>
-        <p class="lede"><span class="en">For any kind of brand, Zandú brings real use, honest storytelling and an audience built around his music, not around ads.</span><span class="es">Para cualquier tipo de marca, Zandú aporta uso real, una narrativa honesta y una audiencia construida alrededor de su música, no de anuncios.</span></p>
-        <div class="actions"><a class="btn solid" href="#contact" data-subject="Ambassador"><span class="en">Propose a collaboration</span><span class="es">Proponer una colaboración</span></a></div>
-      </div>
-      <figure class="rise"><img src="assets/img/portraits/white-shirt-wall.webp" alt="Zandú in a white shirt leaning on a gray wall" loading="lazy" style="object-position:50% 30%"></figure>
+    <span class="k"><span class="en">Your brand</span><span class="es">Tu marca</span></span>
+    <h2 class="rise"><span class="en">What your brand <em>gets</em>.</span><span class="es">Qué obtiene tu <em>marca</em>.</span></h2>
+    <p class="lede rise"><span class="en">Pick a format. Each one has three levels, and each level includes everything in the one before.</span><span class="es">Elige un formato. Cada uno tiene tres niveles, y cada nivel incluye todo lo del anterior.</span></p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-fmt="ambassador" aria-selected="true"><span class="no">01</span><span class="en">Ambassador</span><span class="es">Embajador</span></button>
+      <button type="button" role="tab" data-fmt="sessions" aria-selected="false"><span class="no">02</span>Live Sessions</button>
+      <button type="button" role="tab" data-fmt="cabana" aria-selected="false"><span class="no">03</span>La Cabaña</button>
     </div>
-    <div class="strip">
-      <figure class="rise" tabindex="0"><img src="assets/img/brands/brand-blackstar.webp" alt="Zandú smiling next to an acoustic amplifier" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/blackstar.png" alt="Blackstar"></figcaption></figure>
-      <figure class="rise" tabindex="0"><img src="assets/img/brands/brand-audeze.webp" alt="Zandú wearing studio headphones" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/audeze.png" alt="Audeze"></figcaption></figure>
-      <figure class="rise" tabindex="0"><img src="assets/img/brands/brand-robkoo-02.webp" alt="Zandú playing a wind instrument" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/robkoo.png" alt="Robkoo"></figcaption></figure>
-      <figure class="rise" tabindex="0"><img src="assets/img/brands/brand-shubb-01.webp" alt="Zandú playing acoustic guitar" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/shubb.png" alt="Shubb"></figcaption></figure>
+    <div class="fmt" id="fmt-ambassador" role="tabpanel">
+  <div class="fmt-top">
+    <div class="fmt-txt">
+      <img class="fmt-logo" src="assets/logos/zandu-cream.png" alt="Zandú">
+      <h3 class="fmt-h"><span class="en">The face behind the <em>product</em>.</span><span class="es">La cara detrás del <em>producto</em>.</span></h3>
+      <p class="lede"><span class="en">For any kind of brand, Zandú brings real use, honest storytelling and an audience built around his music, not around ads.</span><span class="es">Para cualquier tipo de marca, Zandú aporta uso real, una narrativa honesta y una audiencia construida alrededor de su música, no de anuncios.</span></p>
+      
+      <div class="actions"><a class="btn solid" href="#contact" data-subject="Ambassador"><span class="en">Propose a collaboration</span><span class="es">Proponer una colaboración</span></a></div>
     </div>
-    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
-    <ol class="lv">
-      <li class="rise"><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p><span class="en">A single piece of content with your product, in Zandú's own voice.</span><span class="es">Un contenido puntual con tu producto, con la voz de Zandú.</span></p></li>
-      <li class="rise"><span class="n">02</span><h4><span class="en">Photos and structured content</span><span class="es">Fotos y contenido estructurado</span></h4><p><span class="en">Photos and planned, thoughtful content produced by Mun Records, his production company.</span><span class="es">Fotos y contenido planeado y pensado, producido por Mun Records, su productora.</span></p></li>
-      <li class="rise"><span class="n">03</span><h4><span class="en">Brand ambassador</span><span class="es">Embajador de marca</span></h4><p><span class="en">Everything above, plus Zandú as the ambassador of your brand under an exclusivity agreement.</span><span class="es">Todo lo anterior, y Zandú como embajador de tu marca bajo un contrato de exclusividad.</span></p></li>
-    </ol>
-    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+    <figure class="fmt-fig"><img src="assets/img/portraits/white-shirt-wall.webp" alt="Zandú in a white shirt leaning on a gray wall" loading="lazy" style="object-position:50% 6%"></figure>
   </div>
-</section>
-
-<!-- LIVE SESSIONS -->
-<section class="path" id="sessions" style="padding-top:0">
-  <div class="cab-hero">
-    <img class="bg" src="assets/img/hq/ls-park-vivid.webp" alt="Zandú and his musicians recording a Live Session outdoors" loading="lazy" style="object-position:50% 45%">
-    <img class="t ls" src="assets/logos/ls-logo-white.png" alt="Zandú Live Sessions" loading="lazy">
-  </div>
-  <div class="wrap">
-    <div class="head" style="margin-top:clamp(44px,6vw,80px)">
-      <div class="rise">
-        <span class="k">02 · Live Sessions</span>
-        <h2><span class="en">Music filmed <em>up close</em>.</span><span class="es">Música grabada <em>de cerca</em>.</span></h2>
-        <p class="lede"><span class="en">Zandú Live Sessions is a video series that can happen anywhere, in any format, with any guest playing live and with no audience. They are alternative versions of songs from Zandú's repertoire. The instruments and gear of the collaborating brands are part of the scene.</span><span class="es">Zandú Live Sessions es una serie de videos que puede ocurrir en cualquier lugar, en cualquier formato, con cualquier invitado tocando en vivo y sin público. Son versiones alternativas de canciones del repertorio de Zandú. Los instrumentos y equipos de las marcas que colaboran son parte de la escena.</span></p>
-        <ul class="facts">
+  <div class="strip">
+      <figure class="" tabindex="0"><img src="assets/img/brands/brand-blackstar.webp" alt="Zandú smiling next to an acoustic amplifier" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/blackstar.png" alt="Blackstar"></figcaption></figure>
+      <figure class="" tabindex="0"><img src="assets/img/brands/brand-audeze.webp" alt="Zandú wearing studio headphones" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/audeze.png" alt="Audeze"></figcaption></figure>
+      <figure class="" tabindex="0"><img src="assets/img/brands/brand-robkoo-02.webp" alt="Zandú playing a wind instrument" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/robkoo.png" alt="Robkoo"></figcaption></figure>
+      <figure class="" tabindex="0"><img src="assets/img/brands/brand-shubb-01.webp" alt="Zandú playing acoustic guitar" loading="lazy"><figcaption><img class="lz" src="assets/logos/zandu-cream.png" alt="Zandú"><i></i><img class="lb" src="assets/logos/brands/shubb.png" alt="Shubb"></figcaption></figure>
+    </div>
+  <div class="k lv-title"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div><ol class="lv">
+      <li class=""><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p><span class="en">A single piece of content with your product, in Zandú's own voice.</span><span class="es">Un contenido puntual con tu producto, con la voz de Zandú.</span></p></li>
+      <li class=""><span class="n">02</span><h4><span class="en">Photos and structured content</span><span class="es">Fotos y contenido estructurado</span></h4><p><span class="en">Photos and planned, thoughtful content produced by Mun Records, his production company.</span><span class="es">Fotos y contenido planeado y pensado, producido por Mun Records, su productora.</span></p></li>
+      <li class=""><span class="n">03</span><h4><span class="en">Brand ambassador</span><span class="es">Embajador de marca</span></h4><p><span class="en">Everything above, plus Zandú as the ambassador of your brand under an exclusivity agreement.</span><span class="es">Todo lo anterior, y Zandú como embajador de tu marca bajo un contrato de exclusividad.</span></p></li>
+    </ol><p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+</div>
+    <div class="fmt" id="fmt-sessions" role="tabpanel">
+  <div class="fmt-top">
+    <div class="fmt-txt">
+      <img class="fmt-logo ls" src="assets/logos/ls-logo-white.png" alt="Zandú Live Sessions">
+      <h3 class="fmt-h"><span class="en">Music filmed <em>up close</em>.</span><span class="es">Música grabada <em>de cerca</em>.</span></h3>
+      <p class="lede"><span class="en">Zandú Live Sessions is a video series that can happen anywhere, in any format, with any guest playing live and with no audience. They are alternative versions of songs from Zandú's repertoire. The instruments and gear of the collaborating brands are part of the scene.</span><span class="es">Zandú Live Sessions es una serie de videos que puede ocurrir en cualquier lugar, en cualquier formato, con cualquier invitado tocando en vivo y sin público. Son versiones alternativas de canciones del repertorio de Zandú. Los instrumentos y equipos de las marcas que colaboran son parte de la escena.</span></p>
+      <ul class="facts">
           <li><span class="en">44 sessions published, a new one every two weeks</span><span class="es">44 sessions publicadas, una nueva cada dos semanas</span></li>
           <li><span class="en">A different space and artists each time</span><span class="es">Un espacio y artistas distintos cada vez</span></li>
           <li><span class="en">The two most watched on TikTok: 1.6M and 1.4M views</span><span class="es">Las dos más vistas en TikTok: 1.6M y 1.4M de vistas</span></li>
         </ul>
-        <div class="actions"><a class="btn solid" href="#contact" data-subject="Live Sessions"><span class="en">Bring your brand</span><span class="es">Suma tu marca</span></a><a class="link" href="https://www.youtube.com/playlist?list=PLMytV-TI3jJoM_qK55KLDUGwfHoThTBfU" target="_blank" rel="noopener"><span class="en">Watch the playlist</span><span class="es">Ver la playlist</span></a></div>
-      </div>
-      <figure class="rise"><img src="assets/img/hq/ls-room-4x5.webp" alt="Zandú playing guitar and singing into a microphone during a Live Session" loading="lazy" style="aspect-ratio:4/5;object-position:50% 40%"></figure>
+      <div class="actions"><a class="btn solid" href="#contact" data-subject="Live Sessions"><span class="en">Bring your brand</span><span class="es">Suma tu marca</span></a><a class="link" href="https://www.youtube.com/playlist?list=PLMytV-TI3jJoM_qK55KLDUGwfHoThTBfU" target="_blank" rel="noopener"><span class="en">Watch the playlist</span><span class="es">Ver la playlist</span></a></div>
     </div>
-    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
-    <p class="lvnote rise"><span class="en">Each level includes everything in the one before. The higher the level, the more visibility for your brand. Hover over or tap a level to see what it includes.</span><span class="es">Cada nivel incluye todo lo del anterior. Mientras más alto el nivel, más visibilidad para tu marca. Pasa el cursor o toca un nivel para ver qué incluye.</span></p><ol class="lv exp"><li class="rise lvl1" tabindex="0"><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p class="tag"><span class="en">Best to start: one piece of content with your product</span><span class="es">Ideal para empezar: un contenido con tu producto</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="off"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="off"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="off"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="off"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="off"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="off"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li><li class="rise lvl2" tabindex="0"><span class="n">02</span><h4><span class="en">In the Live Sessions</span><span class="es">En las Live Sessions</span></h4><p class="tag"><span class="en">Best if you want your product inside the session</span><span class="es">Ideal si quieres tu producto dentro de la session</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="on"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="off"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="off"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li><li class="rise lvl3" tabindex="0"><span class="n">03</span><h4><span class="en">Made for your brand</span><span class="es">Hecho para tu marca</span></h4><p class="tag"><span class="en">Best for the full brand experience, with content you can keep</span><span class="es">Ideal para la experiencia completa de marca, con contenido que te llevas</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="on"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="on"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="on"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="on"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li></ol>
-    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+    <figure class="fmt-fig"><img src="assets/img/hq/ls-room-4x5.webp" alt="Zandú playing guitar and singing into a microphone during a Live Session" loading="lazy" style="object-position:50% 24%"></figure>
   </div>
-</section>
-
-<!-- LA CABAÑA -->
-<section class="path alt" id="cabana" style="padding-top:0">
-  <div class="cab-hero">
-    <img class="bg" src="assets/img/hq/cab-room-moody.webp" alt="Zandú playing guitar in the middle of an attentive audience at La Cabaña" loading="lazy" style="object-position:50% 60%">
-    <img class="t lant" src="assets/logos/cabana-title-cream.png" alt="La Cabaña" loading="lazy">
-  </div>
-  <div class="wrap">
-    <div class="head" style="margin-top:clamp(44px,6vw,80px)">
-      <div class="rise">
-        <span class="k">03 · <span class="en">The concert</span><span class="es">El concierto</span></span>
-        <h2><span class="en">A concert where <em>everyone</em> is welcome.</span><span class="es">Un concierto donde <em>todos</em> son bienvenidos.</span></h2>
-        <p class="lede"><span class="en">La Cabaña is a safe space where Zandú invites his people to tell stories and be the protagonists of their own. We take care of the music. Warm light, close rooms and an audience that sings, listens and shapes the night. It grows around the album La Cabaña, arriving mid-March 2027.</span><span class="es">La Cabaña es un espacio seguro donde Zandú invita a su gente a contar historias y a ser protagonista de la propia. Nosotros nos encargamos de poner la música. Luz cálida, espacios cercanos y un público que canta, escucha y le da forma a la noche. Crece alrededor del álbum La Cabaña, que llega a mediados de marzo de 2027.</span></p>
-        <ul class="facts">
+  
+  <div class="k lv-title"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div><p class="lvnote"><span class="en">Each level includes everything in the one before. The higher the level, the more visibility for your brand. Hover over or tap a level to see what it includes.</span><span class="es">Cada nivel incluye todo lo del anterior. Mientras más alto el nivel, más visibilidad para tu marca. Pasa el cursor o toca un nivel para ver qué incluye.</span></p><ol class="lv exp"><li class="lvl1" tabindex="0"><span class="n">01</span><h4><span class="en">One-off content</span><span class="es">Contenido puntual</span></h4><p class="tag"><span class="en">Best to start: one piece of content with your product</span><span class="es">Ideal para empezar: un contenido con tu producto</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="off"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="off"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="off"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="off"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="off"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="off"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li><li class="lvl2" tabindex="0"><span class="n">02</span><h4><span class="en">In the Live Sessions</span><span class="es">En las Live Sessions</span></h4><p class="tag"><span class="en">Best if you want your product inside the session</span><span class="es">Ideal si quieres tu producto dentro de la session</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="on"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="off"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="off"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li><li class="lvl3" tabindex="0"><span class="n">03</span><h4><span class="en">Made for your brand</span><span class="es">Hecho para tu marca</span></h4><p class="tag"><span class="en">Best for the full brand experience, with content you can keep</span><span class="es">Ideal para la experiencia completa de marca, con contenido que te llevas</span></p><ul><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your instrument or product in the Zandú Live Sessions</span><span class="es">Tu instrumento o producto en las Zandú Live Sessions</span></li><li class="on"><span class="en">Content created with your brand in the session</span><span class="es">Contenido creado con tu marca en la session</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="on"><span class="en">Raw footage delivered to your brand</span><span class="es">Material en bruto entregado a tu marca</span></li><li class="on"><span class="en">Special content created for your brand</span><span class="es">Contenido especial creado para tu marca</span></li><li class="on"><span class="en">His musicians also promote your brand</span><span class="es">Sus músicos también promocionan tu marca</span></li></ul></li></ol><p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+</div>
+    <div class="fmt" id="fmt-cabana" role="tabpanel">
+  <div class="fmt-top">
+    <div class="fmt-txt">
+      <img class="fmt-logo cb" src="assets/logos/cabana-title-cream.png" alt="La Cabaña">
+      <h3 class="fmt-h"><span class="en">A concert where <em>everyone</em> is welcome.</span><span class="es">Un concierto donde <em>todos</em> son bienvenidos.</span></h3>
+      <p class="lede"><span class="en">La Cabaña is a safe space where Zandú invites his people to tell stories and be the protagonists of their own. We take care of the music. Warm light, close rooms and an audience that sings, listens and shapes the night. It grows around the album La Cabaña, arriving mid-March 2027.</span><span class="es">La Cabaña es un espacio seguro donde Zandú invita a su gente a contar historias y a ser protagonista de la propia. Nosotros nos encargamos de poner la música. Luz cálida, espacios cercanos y un público que canta, escucha y le da forma a la noche. Crece alrededor del álbum La Cabaña, que llega a mediados de marzo de 2027.</span></p>
+      <ul class="facts">
           <li><span class="en">Rooms for 100 to 120 guests</span><span class="es">Espacios para 100 a 120 invitados</span></li>
           <li><span class="en">Always a different place: the cabin travels</span><span class="es">Siempre un lugar distinto: la cabaña viaja</span></li>
           <li><span class="en">Your brand where the audience actually is</span><span class="es">Tu marca donde realmente está el público</span></li>
         </ul>
-        <div class="actions"><a class="btn solid" href="#contact" data-subject="La Cabaña"><span class="en">Host or join La Cabaña</span><span class="es">Sé parte de La Cabaña</span></a></div>
-      </div>
-      <figure class="rise"><img src="assets/img/hq/cab-lamp-4x5.webp" alt="Zandú singing under the warm lamplight at a La Cabaña concert" loading="lazy" style="aspect-ratio:4/5;object-position:50% 30%"></figure>
+      <div class="actions"><a class="btn solid" href="#contact" data-subject="La Cabaña"><span class="en">Host or join La Cabaña</span><span class="es">Sé parte de La Cabaña</span></a></div>
     </div>
-    <div class="k lv-title rise"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div>
-    <p class="lvnote rise"><span class="en">Each level includes everything in the one before. The higher the level, the more visibility for your brand. Hover over or tap a level to see what it includes.</span><span class="es">Cada nivel incluye todo lo del anterior. Mientras más alto el nivel, más visibilidad para tu marca. Pasa el cursor o toca un nivel para ver qué incluye.</span></p><ol class="lv exp"><li class="rise lvl1" tabindex="0"><span class="n">01</span><h4><span class="en">Activation</span><span class="es">Activación</span></h4><p class="tag"><span class="en">Best to start: be present at the concert</span><span class="es">Ideal para empezar: estar presente en el concierto</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="off"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="off"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="off"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li><li class="rise lvl2" tabindex="0"><span class="n">02</span><h4><span class="en">On the set</span><span class="es">En el set</span></h4><p class="tag"><span class="en">Best if your product fits the scene and you want it on camera</span><span class="es">Ideal si tu producto encaja en la escena y quieres verlo en cámara</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li><li class="rise lvl3" tabindex="0"><span class="n">03</span><h4><span class="en">Presented by your brand</span><span class="es">Presentada por tu marca</span></h4><p class="tag"><span class="en">Best for the full experience: the whole night is yours</span><span class="es">Ideal para la experiencia completa: toda la noche es tuya</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="on"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li></ol>
-    <p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+    <figure class="fmt-fig"><img src="assets/img/hq/cab-lamp-4x5.webp" alt="Zandú singing under the warm lamplight at a La Cabaña concert" loading="lazy" style="object-position:50% 22%"></figure>
+  </div>
+  
+  <div class="k lv-title"><span class="en">How your brand comes in</span><span class="es">Cómo entra tu marca</span></div><p class="lvnote"><span class="en">Each level includes everything in the one before. The higher the level, the more visibility for your brand. Hover over or tap a level to see what it includes.</span><span class="es">Cada nivel incluye todo lo del anterior. Mientras más alto el nivel, más visibilidad para tu marca. Pasa el cursor o toca un nivel para ver qué incluye.</span></p><ol class="lv exp"><li class="lvl1" tabindex="0"><span class="n">01</span><h4><span class="en">Activation</span><span class="es">Activación</span></h4><p class="tag"><span class="en">Best to start: be present at the concert</span><span class="es">Ideal para empezar: estar presente en el concierto</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="off"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="off"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="off"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li><li class="lvl2" tabindex="0"><span class="n">02</span><h4><span class="en">On the set</span><span class="es">En el set</span></h4><p class="tag"><span class="en">Best if your product fits the scene and you want it on camera</span><span class="es">Ideal si tu producto encaja en la escena y quieres verlo en cámara</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="off"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li><li class="lvl3" tabindex="0"><span class="n">03</span><h4><span class="en">Presented by your brand</span><span class="es">Presentada por tu marca</span></h4><p class="tag"><span class="en">Best for the full experience: the whole night is yours</span><span class="es">Ideal para la experiencia completa: toda la noche es tuya</span></p><ul><li class="on"><span class="en">Offline activation of your brand at the concert</span><span class="es">Activación offline de tu marca en el concierto</span></li><li class="on"><span class="en">One-off content by Zandú with your product</span><span class="es">Contenido puntual de Zandú con tu producto</span></li><li class="on"><span class="en">Your product in the scene, in the recording and on set</span><span class="es">Tu producto en escena, en la grabación y en el set</span></li><li class="on"><span class="en">Photos created with your brand</span><span class="es">Fotos creadas con tu marca</span></li><li class="on"><span class="en">Credit at the end of the video</span><span class="es">Crédito al final del video</span></li><li class="on"><span class="en">Session presented exclusively by your brand</span><span class="es">Session presentada única y exclusivamente por tu marca</span></li></ul></li></ol><p class="fine"><span class="en">Details, scope and budget are agreed by email, once your brand wants to move forward.</span><span class="es">Los detalles, el alcance y el presupuesto se acuerdan por correo, cuando tu marca quiere avanzar.</span></p>
+</div>
   </div>
 </section>
 
-<!-- TEAM -->
-<!-- INSIGHTS -->
 <section class="ins" id="insights">
   <div class="wrap">
     <span class="k"><span class="en">Insights</span><span class="es">Insights</span></span>
     <h2 class="rise"><span class="en">Who your brand would <em>reach</em>.</span><span class="es">A quién llegaría tu <em>marca</em>.</span></h2>
     <p class="lede rise"><span class="en">Followers, audience and reach across Zandú's accounts.</span><span class="es">Seguidores, audiencia y alcance en las cuentas de Zandú.</span></p>
-    <div class="ins-reach rise" id="insReach"></div>
+    <div class="ins-key" id="insKey"></div>
+    <button type="button" class="fold-btn" data-fold="insFold" aria-expanded="false"><span class="lb-c"><span class="en">See the full insights</span><span class="es">Ver todos los insights</span></span><span class="lb-o"><span class="en">Hide insights</span><span class="es">Ocultar insights</span></span><i></i></button>
+    <div class="fold" id="insFold">
+    <div class="ins-reach" id="insReach"></div>
     <div class="ins-grid">
       <div class="ins-card rise">
         <h3><span class="en">Across four platforms</span><span class="es">En cuatro plataformas</span></h3>
@@ -536,6 +692,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
         <div class="ppl-block"><div class="agebars" id="insAgeP"></div><p id="insAgeT"></p></div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -543,7 +700,8 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   <div class="wrap">
     <span class="k"><span class="en">The team</span><span class="es">El equipo</span></span>
     <h2 class="rise"><span class="en">The people <em>behind</em> it.</span><span class="es">Las personas <em>detrás</em>.</span></h2>
-    <div id="depts"></div>
+    <button type="button" class="fold-btn team-btn" data-fold="teamFold" aria-expanded="false"><span class="stack" id="teamStack"></span><span class="lb-c"><span class="en">Meet the team</span><span class="es">Conoce al equipo</span></span><span class="lb-o"><span class="en">Hide the team</span><span class="es">Ocultar equipo</span></span><i></i></button>
+    <div class="fold" id="teamFold"><div class="trow" id="trow"></div></div>
   </div>
 </section>
 
@@ -616,13 +774,13 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   /* hero background video: when the file exists, put its path here (e.g. 'assets/video/hero.mp4'). Empty = photo only. */
   var HERO_VIDEO='';
   if(HERO_VIDEO){var hv=document.createElement('video');hv.muted=true;hv.loop=true;hv.playsInline=true;hv.autoplay=true;hv.setAttribute('playsinline','');hv.preload='auto';hv.src=HERO_VIDEO;hv.addEventListener('playing',function(){hv.style.opacity=1},{once:true});hv.style.opacity=0;hv.style.transition='opacity .8s';document.getElementById('hbg').appendChild(hv);hv.play&&hv.play().catch(function(){});}
-  /* logo writes itself once it is decoded and the first video is playing */
+  /* logo writes itself at about second 1, as soon as the image is decoded (never waits for the videos) */
   var zl=document.getElementById('zl'), zi=document.getElementById('zlImg'), started=false;
   function writeLogo(){if(started)return;started=true;zl.classList.add('go')}
   var ready=zi.decode?zi.decode().catch(function(){}):Promise.resolve();
-  var firstVid=new Promise(function(r){var v=document.querySelector('.panel video');if(!v)return r();if(!v.paused&&v.currentTime>0)return r();v.addEventListener('playing',function(){r()},{once:true})});
-  Promise.all([ready,Promise.race([firstVid,new Promise(function(r){setTimeout(r,2500)})])]).then(function(){setTimeout(writeLogo,250)});
-  setTimeout(writeLogo,5000);
+  var now=function(){return (window.performance&&performance.now)?performance.now():0};
+  ready.then(function(){setTimeout(writeLogo,Math.max(0,1000-now()))});
+  setTimeout(writeLogo,1600);
 
 
   /* insights */
@@ -641,6 +799,7 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
       ['7.8M+','YouTube views','Vistas en YouTube','across the channel','en el canal'],
       ['44','Live Sessions published','Live Sessions publicadas','a new one every two weeks','una nueva cada dos semanas']
     ].map(function(t){return '<div class="ins-n"><b>'+t[0]+'</b><span class="t">'+sp(t[1],t[2])+'</span><small>'+sp(t[3],t[4])+'</small></div>'}).join('');
+    el('insKey').innerHTML=[[fmt(tot),'Followers','Seguidores','across four platforms','en cuatro plataformas'],[fmt(S.spotify),'Spotify listeners','Oyentes en Spotify','every month','cada mes'],['7.8M+','YouTube views','Vistas en YouTube','across the channel','en el canal']].map(function(t){return '<div class="ins-n"><b>'+t[0]+'</b><span class="t">'+sp(t[1],t[2])+'</span><small>'+sp(t[3],t[4])+'</small></div>'}).join('');
     var PL=[['instagram','Instagram','#e6d39a'],['tiktok','TikTok','#8a9a62'],['youtube','YouTube','#f1ecdc'],['facebook','Facebook','#c9825a']];
     var R=70,C=2*Math.PI*R,off=0,svg='<svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="'+R+'" fill="none" stroke="rgba(241,236,220,.08)" stroke-width="24"/>';
     PL.forEach(function(p){var len=f[p[0]]/tot*C;svg+='<circle class="seg" cx="90" cy="90" r="'+R+'" fill="none" stroke="'+p[2]+'" stroke-width="24" stroke-dasharray="0 '+C.toFixed(2)+'" data-len="'+Math.max(len-4,1).toFixed(2)+'" data-c="'+C.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 90 90)"/>';off+=len});
@@ -679,6 +838,27 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
     once(el('insAgeP'),function(){el('insAgeP').classList.add('go')});
     el('insAgeT').innerHTML=sp('<b>'+core+' of every 10</b> are between 25 and 44 years old.','<b>'+core+' de cada 10</b> tienen entre 25 y 44 años.');
   })();
+
+  /* tabs: one levels section for the three formats */
+  var tabs=[].slice.call(document.querySelectorAll('.tabs [data-fmt]')), fmts=[].slice.call(document.querySelectorAll('.fmt'));
+  function showFmt(id){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.fmt===id?'true':'false')});fmts.forEach(function(f){f.classList.toggle('on',f.id==='fmt-'+id)})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){showFmt(t.dataset.fmt)})});
+  showFmt('ambassador');
+  function toLevels(id){showFmt(id);var t=document.getElementById('levels');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+  /* folds: insights and team open on demand */
+  function setFold(id,open){var f=document.getElementById(id),b=document.querySelector('[data-fold="'+id+'"]');if(!f||!b)return;f.classList.toggle('open',open);var sc=f.closest('section');if(sc)sc.classList.toggle('opened',open);b.setAttribute('aria-expanded',open?'true':'false')}
+  [].forEach.call(document.querySelectorAll('.fold-btn'),function(b){b.addEventListener('click',function(){setFold(b.dataset.fold,b.getAttribute('aria-expanded')!=='true')})});
+  /* internal links */
+  var FM={'#ambassador':'ambassador','#sessions':'sessions','#cabana':'cabana'};
+  function go(h,smooth){
+    if(FM[h]){toLevels(FM[h]);return true}
+    if(h==='#insights'){setFold('insFold',true)}
+    if(h==='#team'){setFold('teamFold',true)}
+    return false}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(FM[h]){e.preventDefault();toLevels(FM[h]);try{history.replaceState(null,'',h)}catch(x){}}else if(h==='#insights'||h==='#team'){go(h)}});
+  if(FM[location.hash]){setTimeout(function(){toLevels(FM[location.hash])},50)}else if(location.hash==='#insights'||location.hash==='#team'){go(location.hash)}
+  /* highlights arrows */
+  (function(){var hl=document.getElementById('hl');if(!hl)return;[].forEach.call(document.querySelectorAll('.hl-nav button'),function(b){b.addEventListener('click',function(){var w=hl.querySelector('li').offsetWidth+16;hl.scrollBy({left:w*(+b.dataset.d),behavior:'smooth'})})})})();
   /* levels: tap to open on touch screens */
   [].forEach.call(document.querySelectorAll('.lv>li'),function(li){li.addEventListener('click',function(){if(window.matchMedia&&window.matchMedia('(hover:none)').matches){var o=li.classList.contains('open');[].forEach.call(li.parentNode.children,function(x){x.classList.remove('open')});if(!o)li.classList.add('open')}})});
   /* panels: muted loop; tap = sound on/off; link or Explore goes to the section */
@@ -709,11 +889,9 @@ footer img{height:34px;width:auto;filter:brightness(0);opacity:.8}
   /* team, by department (order = hierarchy of the project) */
   var P={zandu:["Zandú","zanduofficial","Artist & project lead","Artista y líder del proyecto","zandu"],maria:["María Sánchez","snvalentina","Project Manager","Project Manager","maria-sanchez"],jorge:["Jorge Castillejos","jorgecastillejos","Director","Director","jorge-castillejos"],miguel:["Miguel González","migueleduardogz","Director / Filmmaker / Editor","Director / Filmmaker / Editor","miguel-gonzalez"],daniel:["Daniel Bolaños","isdanb_","Filmmaker / Director","Filmmaker / Director","daniel-bolanos"],regina:["Regina Amezcua","reginaameduuu","Assistant director","Directora asistente","regina-amezcua"],kenny:["Kenny Montoya","kennyveles","Co-creative director","Codirector creativo","kenny-montoya"],luis:["Luis Ramírez","luisramirz_","Music producer & sound editor","Productor musical y editor de sonido","luis-ramirez"],gabriel:["Gabriel Pérez","yiyidejalacaer","Music producer","Productor musical","gabriel-perez"],isabella:["Isabella Cantón","isabellamcanton","Stylist","Estilista","isabella-canton"],carlos:["Carlos Duque","carlosduquess","Production assistant","Asistente de producción","carlos-duque"],isabel:["Isabel Lunar","isabellunar_","Production assistant","Asistente de producción","isabel-lunar"]};
   var D=[["Project","Proyecto","Artist and management","Artista y gestión",["zandu","maria"]],["Direction","Dirección","Direction, assistance and editing","Dirección, asistencia y edición",["jorge","miguel","daniel","regina"]],["Creative direction","Dirección creativa","Concept and look","Concepto e imagen",["kenny"]],["Sound","Sonido","Music production and sound","Producción musical y sonido",["luis","gabriel"]],["Styling","Estilismo","Wardrobe and image","Vestuario e imagen",["isabella"]],["Production","Producción","On-set support","Apoyo en set",["carlos","isabel"]]];
-  document.getElementById('depts').innerHTML=D.map(function(d){
-    var people=d[4].map(function(k){var p=P[k];return '<figure class="rise"><img src="assets/img/team/'+p[4]+'.webp" alt="'+p[0]+'" loading="lazy"><b>'+p[0]+'</b><span><span class="en">'+p[2]+'</span><span class="es">'+p[3]+'</span></span><a href="https://www.instagram.com/'+p[1]+'/" target="_blank" rel="noopener">@'+p[1]+'</a></figure>';}).join('');
-    return '<div class="dept"><h3><span class="en">'+d[0]+'</span><span class="es">'+d[1]+'</span><small><span class="en">'+d[2]+'</span><span class="es">'+d[3]+'</span></small></h3><div class="pgrid">'+people+'</div></div>';
-  }).join('');
-  [].forEach.call(document.querySelectorAll('#depts .rise'),function(r){if('IntersectionObserver' in window){io.observe(r)}else r.classList.add('in')});
+  var order=[];D.forEach(function(d){d[4].forEach(function(k){order.push(k)})});
+  document.getElementById('trow').innerHTML=order.map(function(k){var p=P[k];return '<a class="tp" href="https://www.instagram.com/'+p[1]+'/" target="_blank" rel="noopener"><img src="assets/img/team/'+p[4]+'.webp" alt="'+p[0]+'" loading="lazy"><b>'+p[0]+'</b><span><span class="en">'+p[2]+'</span><span class="es">'+p[3]+'</span></span><em>@'+p[1]+'</em></a>'}).join('');
+  document.getElementById('teamStack').innerHTML=order.slice(0,5).map(function(k){return '<img src="assets/img/team/'+P[k][4]+'.webp" alt="">'}).join('');
 })();
 </script>
 </body>
